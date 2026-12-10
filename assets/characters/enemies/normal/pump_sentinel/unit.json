@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "characters.pump_sentinel",
+  "tier": "normal",
+  "canvasPx": [768, 512],
+  "pivot": [0.5, 1],
+  "attackAnchor": [0.215, 0.61],
+  "hitAnchor": [0.43, 0.49],
+  "poses": {
+    "idle": "idle.png",
+    "attack": "attack.png",
+    "hurt": "hurt.png"
+  },
+  "clips": {
+    "idle": { "loop": true, "steps": [{"pose": "idle", "holdMs": 300}] },
+    "attack": {
+      "loop": false,
+      "steps": [
+        {"pose": "idle", "holdMs": 65},
+        {"pose": "attack", "holdMs": 95, "marker": "contact"},
+        {"pose": "idle", "holdMs": 100}
+      ]
+    },
+    "defend": { "loop": false, "steps": [{"pose": "idle", "holdMs": 160}] },
+    "hurt": { "loop": false, "steps": [{"pose": "hurt", "holdMs": 100}] },
+    "death": { "loop": false, "steps": [{"pose": "hurt", "holdMs": 220}] }
+  },
+  "juice": {
+    "breathScaleY": 0.008,
+    "breathPeriodMs": 1500,
+    "lungePx": 42,
+    "lungeMs": 65,
+    "hitstopMs": 80,
+    "whiteFlashMs": 65,
+    "recoilPx": 16,
+    "reboundMs": 145,
+    "shakePx": 3,
+    "shakeMs": 95,
+    "floatRisePx": 48,
+    "floatMs": 480,
+    "impactFrames": 0
+  }
+}

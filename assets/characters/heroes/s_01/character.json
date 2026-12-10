@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "characters.s_01",
+  "displayCode": "S-01",
+  "weaponStyle": "firearm",
+  "palette": {
+    "primary": "#F1EEFA",
+    "secondary": "#FFBF35"
+  },
+  "canvasPx": [
+    768,
+    768
+  ],
+  "pivot": [
+    0.5,
+    1
+  ],
+  "attackAnchor": [
+    0.885,
+    0.22
+  ],
+  "poseAnchors": {
+    "attack_heavy": [
+      0.83,
+      0.263
+    ]
+  },
+  "hitAnchor": [
+    0.5,
+    0.41
+  ],
+  "poses": {
+    "idle": {
+      "frames": [
+        "idle_1.png"
+      ]
+    },
+    "attack_light": {
+      "frames": [
+        "attack_light_1.png",
+        "attack_light_2.png"
+      ],
+      "fps": 6
+    },
+    "attack_heavy": {
+      "frames": [
+        "attack_heavy_1.png",
+        "attack_heavy_2.png"
+      ],
+      "fps": 6
+    },
+    "skill": {
+      "frames": [
+        "skill_1.png",
+        "skill_2.png"
+      ],
+      "fps": 6
+    },
+    "hurt": {
+      "frames": [
+        "hurt_1.png",
+        "hurt_2.png"
+      ],
+      "fps": 6
+    }
+  },
+  "down": {
+    "frames": [
+      "down_1.png"
+    ]
+  }
+}

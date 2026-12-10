@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CharacterSpriteConfig",
+  "description": "一名主角的 character.json。帧位于同目录，共享未裁切的画布和足底轴点。示例中的挂点供占位图对齐。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "displayCode", "weaponStyle", "palette", "canvasPx", "pivot", "attackAnchor", "hitAnchor", "poses"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^characters\\.[a-z0-9_]+$" },
+    "displayCode": { "type": "string", "minLength": 1 },
+    "weaponStyle": { "enum": ["firearm", "mechanical", "melee"] },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "secondary"],
+      "properties": {
+        "primary": { "$ref": "#/definitions/color" },
+        "secondary": { "$ref": "#/definitions/color" }
+      }
+    },
+    "canvasPx": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": { "type": "integer", "minimum": 1 }
+    },
+    "pivot": { "const": [0.5, 1] },
+    "attackAnchor": { "$ref": "#/definitions/anchor" },
+    "poseAnchors": {
+      "description": "可选的动作发射点覆盖。未配置的动作沿用 attackAnchor。",
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "attack_light": { "$ref": "#/definitions/anchor" },
+        "attack_heavy": { "$ref": "#/definitions/anchor" },
+        "skill": { "$ref": "#/definitions/anchor" }
+      }
+    },
+    "hitAnchor": { "$ref": "#/definitions/anchor" },
+    "poses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["idle", "attack_light", "attack_heavy", "skill", "hurt"],
+      "properties": {
+        "idle": {
+          "allOf": [
+            { "$ref": "#/definitions/poseClip" },
+            { "type": "object", "properties": { "fps": { "type": "number", "minimum": 3, "maximum": 4 } } }
+          ]
+        },
+        "attack_light": { "$ref": "#/definitions/poseClip" },
+        "attack_heavy": { "$ref": "#/definitions/poseClip" },
+        "skill": { "$ref": "#/definitions/poseClip" },
+        "hurt": { "$ref": "#/definitions/poseClip" }
+      }
+    },
+    "down": { "$ref": "#/definitions/poseClip" }
+  },
+  "definitions": {
+    "color": { "type": "string", "pattern": "^#[a-fA-F0-9]{6}$" },
+    "anchor": {
+      "description": "原图左上为 (0,0)，右下为 (1,1)。与角色贴图使用同一变换。",
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": { "type": "number", "minimum": 0, "maximum": 1 }
+    },
+    "poseClip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frames"],
+      "properties": {
+        "frames": {
+          "type": "array", "minItems": 1, "maxItems": 2,
+          "items": { "type": "string", "pattern": "^[a-z0-9_]+\\.png$" }
+        },
+        "fps": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "if": { "properties": { "frames": { "type": "array", "minItems": 2 } } },
+      "then": { "properties": { "fps": true }, "required": ["fps"] },
+      "else": { "properties": { "fps": false } }
+    }
+  },
+  "examples": [
+    {
+      "schemaVersion": 1, "id": "characters.s_01", "displayCode": "S-01", "weaponStyle": "firearm",
+      "palette": { "primary": "#E9E8ED", "secondary": "#F5D900" },
+      "canvasPx": [768, 768], "pivot": [0.5, 1], "attackAnchor": [0.80, 0.45], "hitAnchor": [0.50, 0.48],
+      "poses": {
+        "idle": { "frames": ["idle_1.png", "idle_2.png"], "fps": 4 },
+        "attack_light": { "frames": ["attack_light_1.png"] },
+        "attack_heavy": { "frames": ["attack_heavy_1.png"] },
+        "skill": { "frames": ["skill_1.png"] },
+        "hurt": { "frames": ["hurt_1.png"] }
+      }
+    },
+    {
+      "schemaVersion": 1, "id": "characters.m_21", "displayCode": "M-21", "weaponStyle": "mechanical",
+      "palette": { "primary": "#DEAF4C", "secondary": "#29262D" },
+      "canvasPx": [768, 768], "pivot": [0.5, 1], "attackAnchor": [0.68, 0.40], "hitAnchor": [0.49, 0.46],
+      "poses": {
+        "idle": { "frames": ["idle_1.png"] },
+        "attack_light": { "frames": ["attack_light_1.png"] },
+        "attack_heavy": { "frames": ["attack_heavy_1.png"] },
+        "skill": { "frames": ["skill_1.png", "skill_2.png"], "fps": 4 },
+        "hurt": { "frames": ["hurt_1.png"] }
+      }
+    },
+    {
+      "schemaVersion": 1, "id": "characters.s_07", "displayCode": "S-07", "weaponStyle": "melee",
+      "palette": { "primary": "#CD3943", "secondary": "#F38836" },
+      "canvasPx": [768, 768], "pivot": [0.5, 1], "attackAnchor": [0.74, 0.53], "hitAnchor": [0.48, 0.50],
+      "poses": {
+        "idle": { "frames": ["idle_1.png"] },
+        "attack_light": { "frames": ["attack_light_1.png"] },
+        "attack_heavy": { "frames": ["attack_heavy_1.png"] },
+        "skill": { "frames": ["skill_1.png"] },
+        "hurt": { "frames": ["hurt_1.png"] }
+      }
+    }
+  ]
+}

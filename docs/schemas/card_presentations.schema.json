@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CardPresentationTable",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "cards"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "cards": {
+      "description": "按出牌事件的卡牌定义 ID 索引。同一张牌的不同实例、升级版本共享该条目。",
+      "type": "object",
+      "propertyNames": { "minLength": 1 },
+      "additionalProperties": { "$ref": "#/definitions/CardPresentationConfig" }
+    }
+  },
+  "definitions": {
+    "CardPresentationConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["casterPose", "motionType", "vfxId"],
+      "properties": {
+        "casterPose": { "enum": ["attack_light", "attack_heavy", "skill"] },
+        "motionType": { "enum": ["none", "lunge", "recoil"] },
+        "vfxId": {
+          "description": "全局 recipes.json 中 effects 的键。导入配置时按该键解析配方。",
+          "type": "string", "minLength": 1
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "schemaVersion": 1,
+      "cards": {
+        "aimed_shot": { "casterPose": "attack_light", "motionType": "recoil", "vfxId": "bullet_tracer" },
+        "command_drone": { "casterPose": "skill", "motionType": "none", "vfxId": "drone_laser" },
+        "cleave": { "casterPose": "attack_heavy", "motionType": "lunge", "vfxId": "heavy_cleave" },
+        "barrier": { "casterPose": "skill", "motionType": "none", "vfxId": "shield_hex" }
+      }
+    }
+  ]
+}

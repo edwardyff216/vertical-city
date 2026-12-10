@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "characters.s_07",
+  "displayCode": "S-07",
+  "weaponStyle": "melee",
+  "palette": {
+    "primary": "#E44355",
+    "secondary": "#B6F456"
+  },
+  "canvasPx": [
+    768,
+    768
+  ],
+  "pivot": [
+    0.5,
+    1
+  ],
+  "attackAnchor": [
+    0.995,
+    0.574
+  ],
+  "poseAnchors": {
+    "attack_heavy": [
+      0.92,
+      0.986
+    ]
+  },
+  "hitAnchor": [
+    0.5,
+    0.55
+  ],
+  "poses": {
+    "idle": {
+      "frames": [
+        "idle_1.png"
+      ]
+    },
+    "attack_light": {
+      "frames": [
+        "attack_light_1.png"
+      ]
+    },
+    "attack_heavy": {
+      "frames": [
+        "attack_heavy_1.png"
+      ]
+    },
+    "skill": {
+      "frames": [
+        "skill_1.png"
+      ]
+    },
+    "hurt": {
+      "frames": [
+        "hurt_1.png"
+      ]
+    }
+  }
+}

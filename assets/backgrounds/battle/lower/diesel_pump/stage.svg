@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="air" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#48515a"/><stop offset=".72" stop-color="#303942"/><stop offset="1" stop-color="#1c232b"/>
+    </linearGradient>
+    <linearGradient id="concrete" x2="0.85" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#66717a"/><stop offset=".55" stop-color="#505a65"/><stop offset="1" stop-color="#39424c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#0e1116"/>
+  <rect width="1600" height="640" fill="url(#air)"/>
+  <!-- Remote tower bays and clerestory. -->
+  <path fill="#737e87" d="M541 89h661v66H541z"/>
+  <path fill="#333e48" d="M542 86h664v9H542zm0 29h664v5H542zm0 27h664v5H542z"/>
+  <path fill="#29323b" d="M573 84h9v75h-9zm84 0h10v75h-10zm85 0h10v75h-10zm85 0h10v75h-10zm85 0h10v75h-10zm85 0h10v75h-10zm85 0h10v75h-10zm85 0h10v75h-10z"/>
+  <path fill="#55616a" d="M642 155h147L575 512H418zm272 0h93L808 486H700zm173 0h55L958 464h-57z"/>
+  <path fill="#47525c" d="M661 208h40v288h-40zm183-14h32v294h-32zm289-12h41v316h-41z"/>
+  <path fill="#293039" d="M0 72h1600v14H0zm0 113h1600v16H0z"/>
+  <!-- The F01 wall stencil is composited onto this pier by the stage renderer. -->
+  <path fill="url(#concrete)" d="M0 92h476v380l-68 68H0z"/>
+  <path fill="#424b55" d="M0 459h411l65-67v80l-67 70H0z"/>
+  <path fill="#2d353d" d="M476 92h26v371l-26 28zM93 98h2v367h-2zm212 0h2v335h-2zM0 218h474v2H0z"/>
+  <path fill="#2d353e" d="M0 111h32v231l-14 15v152H0zm47 0h12v219l-10 11v168H38V336l9-11z"/>
+  <path fill="#333e46" d="M0 520h397l54-47h197v56H469l-47 43H0z"/>
+  <!-- Motor bank and flywheel, behind the encounter. -->
+  <path fill="#303a43" d="M560 398h203v76H554zm14-11h163v14H574z"/>
+  <path fill="#444f57" d="M571 409h173v4H571zm0 12h173v4H571zm0 12h173v4H571zm0 12h173v4H571z"/>
+  <path fill="#263039" d="M705 421h354v37H705zM775 258h26v182h-26zm-18-23h62v26h-62z"/>
+  <g transform="translate(1016 368)" stroke="#38434b" fill="none">
+    <circle r="151" stroke-width="30"/><circle r="132" stroke-width="5"/>
+    <path stroke-width="20" d="M0-133v266m-133-133h266m-228-94 189 189m-188 0L95-95"/>
+    <circle r="33" fill="#313b43" stroke-width="6"/>
+  </g>
+  <path fill="#242c34" d="M943 490h143l28 48H918zM527 479h248v10H527z"/>
+  <!-- Three structural planes give the combat silhouettes an uncluttered field. -->
+  <path fill="#29323a" d="M1224 88h376v356h-78V225h-133l-71 90h-94z"/>
+  <path fill="#48545e" d="M1253 106h270v106h-110v-8h101v-86h-261z"/>
+  <g fill="none" stroke-linejoin="bevel">
+    <path stroke="#262e36" stroke-width="35" d="M1600 167h-138l-66 65v178l-42 43h-102"/>
+    <path stroke="#4b555c" stroke-width="4" d="M1600 150h-148l-73 74v177l-35 35h-92"/>
+    <path stroke="#222931" stroke-width="21" d="M1600 294h-102l-36 35v183"/>
+    <path stroke="#414b53" stroke-width="3" d="M1600 282h-106l-45 44v186"/>
+  </g>
+  <path fill="#222b31" d="M0 0h1600v50H0zm0 52h1600v9H0zm1500 0h59v529h-59z"/>
+  <path fill="#343d45" d="M0 53h312l-89 37H0zm1191 0h409v17h-368z"/>
+  <g fill="none" stroke="#38424a">
+    <path stroke-width="4" d="M410 473h268m-268 13h268m-255-18v46m59-46v46m59-46v46m59-46v46m59-46v46M1174 473h328m-328 13h328m-315-18v46m59-46v46m59-46v46m59-46v46m59-46v46m59-46v46"/>
+  </g>
+  <path fill="#313c44" d="M0 544h1600v92H0z"/>
+  <path fill="#46515a" d="M0 547h1600v4H0zm0 36h1600v2H0z"/>
+  <path fill="#232d35" d="M0 626h1600v274H0z"/>
+  <path fill="#4c575e" d="M0 625h1600v4H0z"/>
+  <g fill="none" stroke="#39444d" stroke-width="2">
+    <path d="m195 558-338 342m631-342L312 900m427-342-39 342m285-342 88 342m188-342 238 342M0 700h1600m-1600 104h1600"/>
+  </g>
+</svg>
