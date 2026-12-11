@@ -6,6 +6,7 @@ signal target_pressed(entity: CombatEntity)
 var entity: CombatEntity
 const FOOTER_HEIGHT := 83.0
 const Elements = preload("res://scripts/combat/element_rules.gd")
+const Dialogue = preload("res://scripts/combat/dialogue_encounter.gd")
 const UI = preload("res://scripts/ui/combat/battle_ui_style.gd")
 var sprite := preload("res://scripts/ui/combat/battle_sprite.gd").new()
 var actor_stage: Control
@@ -102,6 +103,12 @@ func refresh(state: CombatState) -> void:
 			"the_champ": sprite.set_form("phase2" if enemy.phase >= 2 else "default")
 		var intent: IntentData = Elements.effective_intent(enemy)
 		sprite.modulate = Color(0.5, 0.49, 0.54, 0.6) if enemy.half_dead else Color.WHITE
+		var alias: String = Dialogue.patrol_alias(state.run, enemy.enemy_id)
+		if not alias.is_empty():
+			var tint: Color = RunState.Perception.tint(state.run.san)
+			_name.text = alias
+			_name.add_theme_color_override("font_color", UI.SIGNAL if _targeted else tint)
+			sprite.modulate = Color.WHITE.lerp(tint, float(state.run.san) / 160.0)
 		if enemy.half_dead:
 			_name.text += " · 重启中"
 			tooltip_text = "将在 %d 回合后重启" % enemy.revive_turns

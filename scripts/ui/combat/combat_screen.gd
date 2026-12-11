@@ -21,6 +21,8 @@ var _vfx := preload("res://scripts/ui/combat/battle_vfx.gd").new()
 var _banner := Label.new()
 var _boss_dialogue := Label.new()
 var _boss_health := preload("res://scripts/ui/combat/boss_health.gd").new()
+var _dialogue_panel := preload("res://scripts/ui/combat/dialogue_panel.gd").new()
+var _runner_panel := preload("res://scripts/ui/combat/runner_panel.gd").new()
 var _end := Button.new()
 var _draw_btn := Button.new()
 var _discard_btn := Button.new()
@@ -60,6 +62,12 @@ func _ready() -> void:
 		item.mouse_filter = MOUSE_FILTER_IGNORE
 	for item: Control in [_orbs, _stance, _banner, _boss_health, _boss_dialogue, _hand, _energy, _draw_btn, _discard_btn, _exhaust_btn, _end, _arrow]:
 		_hud.add_child(item)
+	_dialogue_panel.name = "EncounterDialogue"
+	_hud.add_child(_dialogue_panel)
+	_dialogue_panel.connect_actions(controller as CombatController, _cancel_selection)
+	_runner_panel.name = "RunnerHUD"
+	_runner_panel.setup(controller as CombatController, _cancel_selection)
+	_hud.add_child(_runner_panel)
 	_boss_health.mouse_filter = MOUSE_FILTER_IGNORE
 	_boss_dialogue.hide()
 	_boss_dialogue.name = "BossDialogue"
@@ -189,6 +197,8 @@ func refresh() -> void:
 	_stance.update_player(state.player)
 	_update_banner()
 	_boss_health.update_health(state)
+	_dialogue_panel.refresh(controller as CombatController)
+	_runner_panel.refresh(state)
 	_boss_dialogue.visible = state.turn_num == 1 and not _boss_dialogue.text.is_empty()
 	_draw_btn.text = "抽牌堆  %d" % state.draw_pile.size()
 	_discard_btn.text = "弃牌堆  %d" % state.discard_pile.size()
@@ -206,6 +216,10 @@ func _layout() -> void:
 	_boss_health.size = Vector2(size.x * 0.355, 52)
 	_boss_dialogue.position = _boss_health.position + Vector2(0, _boss_health.size.y)
 	_boss_dialogue.size = Vector2(_boss_health.size.x, 78)
+	_dialogue_panel.position = Vector2(size.x * 0.65, size.y * 0.12)
+	_dialogue_panel.size = Vector2(size.x * 0.32, 0)
+	_runner_panel.position = Vector2(size.x * 0.045, size.y * 0.083)
+	_runner_panel.size = Vector2(size.x * 0.34, 0)
 	_hand.position = Vector2(size.x * 0.12, size.y * 0.70)
 	_hand.size = Vector2(size.x * 0.76, size.y * 0.30)
 	_energy.position = Vector2(size.x * 0.027, size.y - 227)

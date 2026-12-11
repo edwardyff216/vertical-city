@@ -1,0 +1,71 @@
+2026-12-10 NZDT · Vertical City · 只读接管检查
+git status --porcelain=v2 --branch（结束前）
+# branch.oid 2c97c5eaa1d69c936f891712d697580293090677
+# branch.head main
+# branch.upstream origin/main
+# branch.ab +0 -0
+
+git branch -avv
+* main                2c97c5e [origin/main] 添加中文项目介绍、Godot 启动与战斗预览指南
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main 2c97c5e 添加中文项目介绍、Godot 启动与战斗预览指南
+
+git rev-list --count --all
+16
+
+git log --oneline --reverse
+326c25d Import Vertical City Godot project, game assets and previews
+f13d41a Import character art references (1/14)
+176fe39 Import character art references (2/14)
+20ee9c7 Import character art references (3/14)
+af43beb Import character art references (4/14)
+0b8a23e Import character art references (5/14)
+2bf2181 Import character art references (6/14)
+20ebc94 Import character art references (7/14)
+36c34bd Import character art references (8/14)
+5d0f49c Import character art references (9/14)
+4bff9fe Import character art references (10/14)
+98e1316 Import character art references (11/14)
+41c7b39 Import character art references (12/14)
+1e15ab7 Import character art references (13/14)
+a559dfd Import character art references (14/14)
+2c97c5e 添加中文项目介绍、Godot 启动与战斗预览指南
+
+git ls-files -d
+''
+git tag / git stash list
+('', '')
+git ls-remote 实时结果（本次审查抄录）
+ref: refs/heads/main	HEAD
+2c97c5eaa1d69c936f891712d697580293090677	HEAD
+2c97c5eaa1d69c936f891712d697580293090677	refs/heads/main
+git fsck --full --no-dangling：退出 0，无输出。
+GitHub open issue/PR 搜索结果：本仓空集。
+跟踪文件数 / 总字节：(3301, 3781706266)
+大小写及 NFC 冲突组数：0
+最长相对路径字符数：76
+静态文件型 res:// 字面引用精确命中：327
+排除的说明文本（全部非命中字面结果）：[('tests/run_tests.gd', 264, 'project.godot must exist')]
+角色/泵机姿态动态帧总数与未命中列表：(22, [])
+不含 .godot 缓存的冷导入副本比较：跟踪清单新增 0、缺失 0；.import/.uid/project.godot 内容变化 0。
+运行结果另见同目录的完整日志。
+
+期末复核 2026-12-10T21:51:57+13:00
+# branch.oid 2c97c5eaa1d69c936f891712d697580293090677
+# branch.head main
+# branch.upstream origin/main
+# branch.ab +0 -0
+? docs/audits/art-audit/contact-sheets/cs_01_hero_s01.png
+? docs/audits/art-audit/contact-sheets/cs_02_hero_m21.png
+? docs/audits/art-audit/contact-sheets/cs_03_hero_s07.png
+? docs/audits/art-audit/contact-sheets/cs_04_enemy_and_bg.png
+? docs/audits/art-audit/contact-sheets/cs_05_roster_01_02_03.png
+? docs/audits/art-audit/contact-sheets/cs_06_cards_s01_p1.png
+? docs/audits/art-audit/contact-sheets/cs_07_cards_s01_p2.png
+? docs/audits/art-audit/contact-sheets/cs_08_cards_m21.png
+? docs/audits/art-audit/contact-sheets/cs_09_cards_s07_shared.png
+? docs/audits/art-audit/contact-sheets/cs_10_f01_six_styles.png
+? docs/audits/art-audit/contact-sheets/cs_11_prop_s01.png
+? docs/audits/art-audit/contact-sheets/cs_12_style_experiments.png
+git diff --numstat / --cached --numstat：均为空。
+以上 12 个 PNG 在首次与中期状态检查中未出现。cs_10 为 F01 六风格缩略拼版，生成者未核实。

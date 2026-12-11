@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070
+
+F00 1.  低费连击  [每回合打出第 3 张牌时获得 1 能量]
+F00 2.  在预支单上按个手印。  [获得 100 CR]
+NATIVE_OPENING {"class":0,"deck":13,"encounter":"f01_patrol","gold":199,"hand":["r01_02","r01_03","r01_02","r01_03","style_overdrive"],"hp":80}
+F00 1.  低费连击  [每回合打出第 3 张牌时获得 1 能量]
+F00 2.  在预支单上按个手印。  [获得 100 CR]
+NATIVE_OPENING {"class":2,"deck":13,"encounter":"f01_patrol","gold":199,"hand":["r02_03","r02_02","r02_02","r02_03","style_overdrive"],"hp":75}
+F00 1.  低费连击  [每回合打出第 3 张牌时获得 1 能量]
+F00 2.  在预支单上按个手印。  [获得 100 CR]
+NATIVE_OPENING {"class":1,"deck":13,"encounter":"f01_patrol","gold":199,"hand":["r03_04","r03_02","r03_03","r03_02","r03_03","style_overdrive","r03_01"],"hp":70}

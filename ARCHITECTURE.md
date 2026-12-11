@@ -79,6 +79,14 @@ sljt/
 5. **所有整数除法若有意向下取整**，请添加 `@warning_ignore("integer_division")`。
 6. **避免 64 位有符号整数溢出**：位运算统一限定在 `0xFFFFFFFF` 32 位无符号范围内。
 
+### F01 地点与融合遭遇
+
+- 新行动在 F01 配给完成后进入 `region_map`。地点目录决定可达性，点击发送 `location_travel_requested`；`RunState.travel` 保存当前位置、待抵达地点、途中停留及进入内通道的状态。抵达第一场巡检时接入既有房间战斗。内通道仍使用既有房间推进。旧档的地点入口使用 `location_selected`。
+- `RunState.locations` 按地点和人物 ID 保存交谈、离开和遭遇结果。`open_location_id` 恢复打开的地点和已选中的人物。区域回访不改房间推进坐标、访问列表和 RNG。
+- `current_room_data.dialogue_encounter` 保存同一场遭遇的定力、最近发言回合和回应。稳定行动节点随原 `runner_checkpoint` 存档。对话花费战斗能量，交涉结束通过 `combat_ended` 的 `stats.dialogue_resolution` 传回结果，现有胜负旗标仍描述物理战斗。
+- 地点后果和奖励同时进入一次存档。奖励沿用 `rewards.items[].claimed`。读档先恢复房间的待领奖页面，再按既有流程离开。
+- `RunState.san` 保存 0 至 100 的数值。缺字段的存档按 `character_class` 取起点。认知别名和颜色是表现层数据。
+
 ---
 
 ## 3. Autoload 单例与核心接口

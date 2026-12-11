@@ -2,6 +2,7 @@ extends "res://scripts/combat/runner_rules.gd"
 
 const Catalog = preload("res://scripts/data/runner_03_cards.gd")
 const Elements03 = preload("res://scripts/combat/element_rules.gd")
+const Dialogue = preload("res://scripts/combat/dialogue_encounter.gd")
 const SHAPES := {
 	"r03_01":"blade", "r03_02":"door", "r03_03":"beast", "r03_06":"door",
 	"r03_07":"beast", "r03_10":"beast", "r03_12":"blade", "r03_14":"door",
@@ -139,8 +140,10 @@ func _steal(card: CardInstance, target: EnemyCombatant) -> void:
 	var changed_source: bool = not data.album.is_empty() and data.album.source_id != sample.source_id
 	_transform("enemy:" + str(sample.source_id), sample.form_name)
 	data.album = sample
-	state.log_event("吞相 · %s，学得《%s》" % [sample.form_name, sample.name_cn])
-	state.emit_bus("floating_text_requested", [state.player.world_pos, "%s · %s" % [sample.form_name, sample.name_cn], Color("#d9381e"), "skill"])
+	var alias: String = Dialogue.patrol_alias(state.run, target.enemy_id)
+	var display_form: String = str(sample.form_name) if alias.is_empty() else alias + "墨影"
+	state.log_event("吞相 · %s，学得《%s》" % [display_form, sample.name_cn])
+	state.emit_bus("floating_text_requested", [state.player.world_pos, "%s · %s" % [display_form, sample.name_cn], Color("#d9381e"), "skill"])
 	if card.def_id == "r03_30":
 		_generate(1, true)
 		_generate(1, true)

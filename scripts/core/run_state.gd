@@ -3,6 +3,7 @@ extends RefCounted
 ## 完整局内持久化状态（支持 100% 确定性 JSON 序列化/反序列化）。
 
 const TowerFloors = preload("res://scripts/data/tower_floors.gd")
+const Perception = preload("res://scripts/core/san_presentation.gd")
 const TOWER_FINALE_ID: String = "f12_finale"
 
 var save_version: int = STS.SAVE_VERSION
@@ -19,6 +20,7 @@ var floor_play_seconds: float = 0.0
 
 var hp: int = 80
 var max_hp: int = 80
+var san: int = 0
 var gold: int = STS.BASE_GOLD
 
 ## 药水栏（定长等于 potion_slots，空槽为 ""）。
@@ -69,6 +71,9 @@ var event_treasure_chance: float = 0.02
 ## 当前房间状态。
 var current_room_type: int = STS.RoomType.NEOW
 var current_room_data: Dictionary = {}
+var locations: Dictionary = {}
+var open_location_id: String = ""
+var travel: Dictionary = {}
 var room_completed: bool = false
 var is_burning_elite: bool = false
 
@@ -375,6 +380,14 @@ func get_available_next_nodes() -> Array[MapNodeData]:
 	return result
 
 
+func location_record(id: String) -> Dictionary:
+	if id.is_empty():
+		return {}
+	if not locations.has(id):
+		locations[id] = {}
+	return locations[id]
+
+
 func is_wing_boots_jump(target_pos: Vector2i) -> bool:
 	if is_room_grid() or current_node_pos.y < 0 or target_pos.y != current_node_pos.y + 1:
 		return false
@@ -437,6 +450,7 @@ func to_dict() -> Dictionary:
 		"location_name_cn": get_location_name_cn(),
 		"hp": hp,
 		"max_hp": max_hp,
+		"san": san,
 		"gold": gold,
 		"potion_slots": potion_slots,
 		"potions": potions_arr,
@@ -466,6 +480,9 @@ func to_dict() -> Dictionary:
 		"event_treasure_chance": event_treasure_chance,
 		"current_room_type": current_room_type,
 		"current_room_data": current_room_data.duplicate(true),
+		"locations": locations.duplicate(true),
+		"open_location_id": open_location_id,
+		"travel": travel.duplicate(true),
 		"room_completed": room_completed,
 		"is_burning_elite": is_burning_elite,
 		"neow_bonus": neow_bonus,
@@ -490,6 +507,7 @@ static func from_dict(d: Dictionary) -> RunState:
 	rs.floor_num = maxi(0, int(d.get("floor_num", 0)))
 	rs.max_hp = maxi(1, int(d.get("max_hp", 80)))
 	rs.hp = clampi(int(d.get("hp", rs.max_hp)), 0, rs.max_hp)
+	rs.san = clampi(int(d.get("san", Perception.initial_for(rs.character_class))), 0, 100)
 	rs.gold = maxi(0, int(d.get("gold", STS.BASE_GOLD)))
 	rs.potion_slots = maxi(0, int(d.get("potion_slots", STS.BASE_POTION_SLOTS)))
 
@@ -571,6 +589,15 @@ static func from_dict(d: Dictionary) -> RunState:
 	rs.current_room_type = int(d.get("current_room_type", STS.RoomType.NEOW))
 	var raw_room_data: Variant = d.get("current_room_data", {})
 	rs.current_room_data = (raw_room_data as Dictionary).duplicate(true) if raw_room_data is Dictionary else {}
+	var raw_locations: Variant = d.get("locations", {})
+	if raw_locations is Dictionary:
+		for id: Variant in raw_locations:
+			if raw_locations[id] is Dictionary:
+				rs.locations[str(id)] = raw_locations[id].duplicate(true)
+	rs.open_location_id = str(d.get("open_location_id", ""))
+	var raw_travel: Variant = d.get("travel", {})
+	if raw_travel is Dictionary:
+		rs.travel = raw_travel.duplicate(true)
 	rs.room_completed = bool(d.get("room_completed", false))
 	rs.is_burning_elite = bool(d.get("is_burning_elite", false))
 

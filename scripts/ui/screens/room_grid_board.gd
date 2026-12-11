@@ -2,6 +2,7 @@ extends Control
 ## 只为已经走过的房间和眼前的出口创建地图控件。坐标轴向南递增。
 
 signal room_selected(location: MapNodeData)
+const Locations = preload("res://scripts/data/tower_locations.gd")
 
 const ROOM_ICONS: Dictionary[int, String] = {
 	STS.RoomType.MONSTER: "monster", STS.RoomType.ELITE: "elite",
@@ -21,9 +22,10 @@ var _show_start: bool
 var _min_pos: Vector2i
 var _max_pos: Vector2i
 var _slots: Dictionary[Vector2i, Button] = {}
+var _landing: Button
 
 
-func populate(run: RunState, can_select: bool) -> void:
+func populate(run: RunState, can_select: bool, can_visit: bool = false) -> void:
 	_run = run
 	_frontier = run.get_available_next_nodes()
 	_at_entrance = run.current_node_pos.y < 0 and not _frontier.is_empty()
@@ -39,10 +41,21 @@ func populate(run: RunState, can_select: bool) -> void:
 	if _show_start:
 		_min_pos = _min_pos.min(_entrance_pos)
 		_max_pos = _max_pos.max(_entrance_pos)
+	var outside_shortcuts: bool = can_visit and not Locations.uses_region(run)
+	if Locations.active_floor(run) and not Locations.uses_region(run):
+		_landing = Button.new()
+		_landing.name = "Landing"
+		_landing.text = str(Locations.PLACES[Locations.LANDING].name)
+		_landing.tooltip_text = "找值班员询问通路"
+		_landing.size = CELL_SIZE
+		_landing.disabled = not outside_shortcuts
+		ThemeFactory.apply_styled_button(_landing, "primary", 24)
+		_landing.pressed.connect(func() -> void: EventBus.location_selected.emit(Locations.LANDING))
+		add_child(_landing)
 	for pos: Vector2i in run.visited_nodes:
 		var location: MapNodeData = run.get_map_node(pos)
 		if location != null:
-			_add_room(location, false, false)
+			_add_room(location, false, outside_shortcuts and Locations.patrol_marker(run, location, false))
 	var first_choice: Button = null
 	for location: MapNodeData in _frontier:
 		var slot: Button = _add_room(location, true, can_select)
@@ -90,28 +103,38 @@ func _add_room(location: MapNodeData, frontier: bool, enabled: bool) -> Button:
 	for state: String in ["normal", "disabled"]:
 		slot.add_theme_stylebox_override(state, normal)
 	if enabled:
-		slot.add_theme_stylebox_override("hover", ThemeFactory.create_panel_style(Color("fff4da"), RUST, 3, 5, 2))
-		slot.add_theme_stylebox_override("pressed", ThemeFactory.create_panel_style(Color("e7c896"), RUST, 3, 5, 0))
+		var hover: Color = bg.lightened(0.12) if current else Color("fff4da")
+		var pressed: Color = bg.darkened(0.12) if current else Color("e7c896")
+		slot.add_theme_stylebox_override("hover", ThemeFactory.create_panel_style(hover, RUST, 3, 5, 2))
+		slot.add_theme_stylebox_override("pressed", ThemeFactory.create_panel_style(pressed, RUST, 3, 5, 0))
 		var focus_style: StyleBoxFlat = ThemeFactory.create_panel_style(Color.TRANSPARENT, RUST, 3, 7, 0)
 		focus_style.set_expand_margin_all(4.0)
 		slot.add_theme_stylebox_override("focus", focus_style)
-		slot.pressed.connect(func() -> void: room_selected.emit(location))
+		if not frontier and Locations.patrol_marker(_run, location, false):
+			slot.pressed.connect(func() -> void: EventBus.location_selected.emit(Locations.PATROL))
+		else:
+			slot.pressed.connect(func() -> void: room_selected.emit(location))
 	add_child(slot)
 	_slots[pos] = slot
 	var room_name: String = location.get_room_label()
 	var state_text: String = _direction(pos) if frontier else ("当前位置" if current else "已走过")
-	slot.accessibility_name = "%s，%s" % [state_text, room_name]
 	var title_size: int = 27
 	var caption_size: int = 20
+	if Locations.patrol_marker(_run, location, frontier):
+		room_name = str(Locations.PLACES[Locations.PATROL].name)
+		slot.tooltip_text = "与回油巡检机交谈"
+		if not frontier and not str(_run.location_record(Locations.PATROL).get("outcome", "")).is_empty():
+			state_text = "已处理 · 可回访"
+			slot.tooltip_text = "查看巡检口的后续"
 	if not location.story_event_id.is_empty():
 		var story: EventDef = DataRegistry.get_event(location.story_event_id)
 		if story != null:
 			slot.tooltip_text = story.name_cn
-			slot.accessibility_name += "，" + story.name_cn
 			state_text += " · " + room_name
 			room_name = story.name_cn
 			title_size = 23
 			caption_size = 16
+	slot.accessibility_name = "%s，%s" % [state_text, room_name]
 	var icon := IconDrawer.new()
 	slot.add_child(icon)
 	icon.position = Vector2(12.0, 22.0)
@@ -159,6 +182,8 @@ func _center(pos: Vector2i) -> Vector2:
 func _position_slots() -> void:
 	for pos: Vector2i in _slots:
 		_slots[pos].position = (_center(pos) - CELL_SIZE * 0.5).round()
+	if _landing != null:
+		_landing.position = (_center(_entrance_pos) - CELL_SIZE * 0.5).round()
 	queue_redraw()
 
 
@@ -182,10 +207,11 @@ func _draw() -> void:
 		var start_center: Vector2 = _center(_entrance_pos)
 		if _show_start and not path.is_empty():
 			draw_line(start_center, _center(path.front()), Color("997c55"), 4.0, true)
-		draw_circle(start_center, 7.0, INK)
-		draw_arc(start_center, 13.0, 0.0, TAU, 32, RUST, 2.0, true)
-		draw_string(ThemeFactory.get_cn_font(true), start_center + Vector2(-85, -22),
-			"起始房" if _show_start else "北侧入口", HORIZONTAL_ALIGNMENT_CENTER, 170, 23, INK)
+		if _landing == null:
+			draw_circle(start_center, 7.0, INK)
+			draw_arc(start_center, 13.0, 0.0, TAU, 32, RUST, 2.0, true)
+			draw_string(ThemeFactory.get_cn_font(true), start_center + Vector2(-85, -22),
+				"起始房" if _show_start else "北侧入口", HORIZONTAL_ALIGNMENT_CENTER, 170, 23, INK)
 	for pos: Vector2i in path:
 		var node: MapNodeData = _run.get_map_node(pos)
 		if node == null or node.room_type == STS.RoomType.BOSS:

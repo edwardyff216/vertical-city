@@ -8,6 +8,7 @@ const Encounters = preload("res://scripts/data/encounters_data.gd")
 const RoomEncounters = preload("res://scripts/combat/room_encounters.gd")
 
 const RunnerCheckpoint = preload("res://scripts/combat/runner_checkpoint.gd")
+const Dialogue = preload("res://scripts/combat/dialogue_encounter.gd")
 const Rules = preload("res://scripts/combat/runner_rules.gd")
 const RULE_SCRIPTS = {
 	"r01": preload("res://scripts/combat/runner_01.gd"),
@@ -154,6 +155,37 @@ func prepare_save() -> bool:
 
 func _input_available() -> bool:
 	return state != null and state.is_player_turn and not state.combat_over and not actions.is_busy() and not actions.is_processing
+
+
+func can_negotiate(option_id: String) -> bool:
+	if not _input_available() or _preflight_choice or not Dialogue.OPTIONS.has(option_id):
+		return false
+	var progress: Dictionary = Dialogue.progress(state.run)
+	return (not progress.is_empty() and int(progress.player) > 0 and int(progress.turn) != state.turn_num
+		and state.player.energy >= Dialogue.ENERGY_COST and state.get_first_alive_enemy() != null)
+
+
+func negotiate(option_id: String) -> bool:
+	if not can_negotiate(option_id):
+		return false
+	var option: Dictionary = Dialogue.OPTIONS[option_id]
+	var progress: Dictionary = Dialogue.progress(state.run)
+	progress.turn = state.turn_num
+	progress.player = maxi(0, int(progress.player) - int(option.reply))
+	state.player.energy -= Dialogue.ENERGY_COST
+	state.player.energy_spent_this_combat += Dialogue.ENERGY_COST
+	if int(progress.player) > 0:
+		progress.opponent = maxi(0, int(progress.opponent) - int(option.pressure))
+		progress.line = str(option.response)
+	else:
+		progress.line = "你被反质询打断。只能用卡牌继续应对。"
+	if int(progress.opponent) == 0:
+		var outcome: String = "mixed" if state.total_damage_dealt > 0 else "negotiation"
+		_finish(outcome)
+	else:
+		state.emit_bus("energy_changed", [state.player.energy, state.player.max_energy])
+		state.emit_bus("combat_state_changed")
+	return true
 
 
 func _rule(card: CardInstance) -> Rules:
@@ -658,6 +690,7 @@ func _close_round() -> void:
 			powers.apply_power(e, "vulnerable", 2, state, e)
 			state.emit_bus("floating_text_requested", [e.world_pos, "西装沾油 · 破防", ThemeFactory.TEXT_GOLD, "debuff"])
 	state.emit_bus("enemy_turn_ended", [state.turn_num])
+	Dialogue.apply_round_pressure(state.run)
 	_start_turn()
 
 
@@ -690,15 +723,22 @@ func _reconcile() -> bool:
 		state.victory = true
 		state.combat_over = true
 	if not state.combat_over: return false
+	_finish()
+	return true
+
+
+func _finish(resolution: String = "") -> void:
 	_finished = true
+	state.combat_over = true
 	state.run.current_room_data.erase("runner_checkpoint")
 	state.is_player_turn = false
 	actions.clear()
 	if state.victory: relics.on_victory(state, powers)
-	p.sync_to_run(state.run)
+	state.player.sync_to_run(state.run)
 	_record_stats()
-	state.emit_bus("combat_ended", [state.victory, state.escaped, state.build_stats_summary()])
-	return true
+	var summary: Dictionary = state.build_stats_summary()
+	summary["dialogue_resolution"] = resolution
+	state.emit_bus("combat_ended", [state.victory, state.escaped, summary])
 
 
 func _record_stats() -> void:

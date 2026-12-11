@@ -2,6 +2,7 @@ extends "res://scripts/ui/screens/room_screen.gd"
 
 const RoomGridBoard = preload("res://scripts/ui/screens/room_grid_board.gd")
 const Floors = preload("res://scripts/data/tower_floors.gd")
+const Locations = preload("res://scripts/data/tower_locations.gd")
 const ICONS := {
 	STS.RoomType.MONSTER: "monster", STS.RoomType.ELITE: "elite", STS.RoomType.BOSS: "boss",
 	STS.RoomType.REST: "rest", STS.RoomType.SHOP: "shop", STS.RoomType.EVENT: "event",
@@ -11,9 +12,11 @@ const ROW_HEIGHT := 115.0
 var board: Control
 var highest_row: int
 var can_select: bool
+var is_overlay: bool
 
 func render() -> void:
-	can_select = run.room_completed and bool(params.get("can_select_next", true))
+	is_overlay = not bool(params.get("can_select_next", true))
+	can_select = run.room_completed and not is_overlay
 	if run.get_story_floor() == 0:
 		can_select = false
 		page(run.get_location_name_cn(), "map", true)
@@ -67,17 +70,27 @@ func _render_room_grid() -> void:
 	body.size_flags_vertical = SIZE_EXPAND_FILL
 	grid.size_flags_vertical = SIZE_EXPAND_FILL
 	body.add_child(grid)
-	grid.populate(run, can_select)
+	grid.populate(run, can_select, not is_overlay)
 	if run.current_node_pos.y >= 1:
 		scroll.set_deferred("scroll_vertical", int(grid.custom_minimum_size.y))
 	grid.room_selected.connect(_select)
 	footer.alignment = BoxContainer.ALIGNMENT_BEGIN
 	var hint_text: String = "选择下一间房间，经过的门将在身后封闭。" if can_select else "正在查看已探索的路线。"
+	if not is_overlay and Locations.active_floor(run) and not Locations.uses_region(run):
+		hint_text = "选择出口，或回访值班台和已到达的巡检口。" if can_select else "巡检口处理完毕后，后续出口开放。"
 	var hint: Label = paragraph(hint_text, footer, Color("574634"))
 	hint.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
 	hint.size_flags_horizontal = SIZE_EXPAND_FILL
-	if not can_select:
+	if can_select and Locations.uses_region(run):
+		var back: Button = button("返回区域图", _return_to_region, footer)
+		back.name = "ReturnRegion"
+	if is_overlay:
 		_add_return_to_room()
+
+func _return_to_region() -> void:
+	run.travel["inside"] = false
+	RunManager.save_current_run()
+	route("map")
 
 func _add_return_to_room() -> void:
 	var back: Button = button("返回房间", func() -> void: EventBus.map_closed.emit(), footer)
@@ -88,7 +101,7 @@ func _add_return_to_room() -> void:
 	back.focus_previous = NodePath(".")
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if not can_select and event.is_action_pressed("ui_cancel"):
+	if is_overlay and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		EventBus.map_closed.emit()
 

@@ -1,0 +1,591 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[   0% ] first_scan_filesystem | Started 项目初始化 (5 steps)
+[   0% ] first_scan_filesystem | 正在扫描文件结构……
+[  16% ] first_scan_filesystem | 正在加载全局类名……
+[  33% ] first_scan_filesystem | 正在校验 GDExtension……
+[  50% ] first_scan_filesystem | 正在创建自动加载脚本……
+[  66% ] first_scan_filesystem | 正在初始化插件……
+[  83% ] first_scan_filesystem | 正在启动文件扫描……
+[ DONE ] first_scan_filesystem
+
+[   0% ] update_scripts_classes | Started 正在注册全局类…… (167 steps)
+[   0% ] update_scripts_classes | 
+[   0% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | ActionManager
+[   4% ] update_scripts_classes | CardExecutor
+[   5% ] update_scripts_classes | CombatAction
+[   5% ] update_scripts_classes | CombatController
+[   6% ] update_scripts_classes | CombatEntity
+[   7% ] update_scripts_classes | CombatState
+[   7% ] update_scripts_classes | DamageCalc
+[   8% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | EnemyAI
+[   9% ] update_scripts_classes | EnemyCombatant
+[  10% ] update_scripts_classes | OrbManager
+[  10% ] update_scripts_classes | PileManager
+[  11% ] update_scripts_classes | PlayerCombatant
+[  11% ] update_scripts_classes | PotionExecutor
+[  12% ] update_scripts_classes | PowerManager
+[  13% ] update_scripts_classes | RelicHooks
+[  13% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | StanceManager
+[  17% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | STS
+[  19% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | 
+[  20% ] update_scripts_classes | 
+[  20% ] update_scripts_classes | SpireRng
+[  21% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | RunRngSuite
+[  22% ] update_scripts_classes | RunState
+[  23% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | ThemeFactory
+[  24% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | 
+[  39% ] update_scripts_classes | 
+[  39% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | NeowData
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | MapGenerator
+[  51% ] update_scripts_classes | RewardGenerator
+[  51% ] update_scripts_classes | ShopGenerator
+[  52% ] update_scripts_classes | CardDef
+[  52% ] update_scripts_classes | CardInstance
+[  53% ] update_scripts_classes | EnemyDef
+[  54% ] update_scripts_classes | EventDef
+[  54% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | IntentData
+[  55% ] update_scripts_classes | MapNodeData
+[  56% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | PotionDef
+[  57% ] update_scripts_classes | PowerDef
+[  58% ] update_scripts_classes | RelicDef
+[  58% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | CombatScreen
+[  63% ] update_scripts_classes | EnergyOrb
+[  63% ] update_scripts_classes | EntityView
+[  64% ] update_scripts_classes | HandView
+[  64% ] update_scripts_classes | OrbBar
+[  65% ] update_scripts_classes | RewardOverlay
+[  66% ] update_scripts_classes | StanceIndicator
+[  66% ] update_scripts_classes | TargetingArrow
+[  67% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | CardGridModal
+[  68% ] update_scripts_classes | CardView
+[  69% ] update_scripts_classes | ConfirmDialog
+[  69% ] update_scripts_classes | TooltipOverlay
+[  70% ] update_scripts_classes | TopBar
+[  70% ] update_scripts_classes | UIHelpers
+[  71% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | CharSelectScreen
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | TitleScreen
+[  83% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | BgRenderer
+[  85% ] update_scripts_classes | CardArtDrawer
+[  85% ] update_scripts_classes | EntitySprite
+[  86% ] update_scripts_classes | IconDrawer
+[  86% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | VfxLayer
+[  88% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[ DONE ] update_scripts_classes
+
+[   0% ] _update_scan_actions | Started 正在扫描动作…… (131 steps)
+[   0% ] _update_scan_actions | floor_stencil.svg
+[   0% ] _update_scan_actions | stage.svg
+[   1% ] _update_scan_actions | battle_plate.png
+[   2% ] _update_scan_actions | aimed_shot.svg
+[   3% ] _update_scan_actions | drone_laser.svg
+[   3% ] _update_scan_actions | drone_laser_heavy.svg
+[   4% ] _update_scan_actions | heavy_cleave.svg
+[   5% ] _update_scan_actions | pulse.svg
+[   6% ] _update_scan_actions | slash_arc.svg
+[   6% ] _update_scan_actions | embrace.png
+[   7% ] _update_scan_actions | overclock.png
+[   8% ] _update_scan_actions | redesign_01.png
+[   9% ] _update_scan_actions | redesign_02.png
+[   9% ] _update_scan_actions | redesign_03.png
+[  10% ] _update_scan_actions | redesign_04.png
+[  11% ] _update_scan_actions | redesign_05.png
+[  12% ] _update_scan_actions | repair.png
+[  12% ] _update_scan_actions | runner_loose_screw.png
+[  13% ] _update_scan_actions | runner_new_support.png
+[  14% ] _update_scan_actions | salvo.png
+[  15% ] _update_scan_actions | elements_01.png
+[  15% ] _update_scan_actions | elements_02.png
+[  16% ] _update_scan_actions | barrier.svg
+[  17% ] _update_scan_actions | blade_guard.svg
+[  18% ] _update_scan_actions | blade_ready.svg
+[  18% ] _update_scan_actions | drone_guard.svg
+[  19% ] _update_scan_actions | drone_sync.svg
+[  20% ] _update_scan_actions | reload.svg
+[  21% ] _update_scan_actions | aimed_shot.png
+[  21% ] _update_scan_actions | barrier.png
+[  22% ] _update_scan_actions | hood.png
+[  23% ] _update_scan_actions | kit_01.png
+[  24% ] _update_scan_actions | kit_02.png
+[  25% ] _update_scan_actions | kit_03.png
+[  25% ] _update_scan_actions | kit_04.png
+[  26% ] _update_scan_actions | kit_05.png
+[  27% ] _update_scan_actions | petting.png
+[  28% ] _update_scan_actions | protect.png
+[  28% ] _update_scan_actions | pulse.png
+[  29% ] _update_scan_actions | redesign_01.png
+[  30% ] _update_scan_actions | redesign_02.png
+[  31% ] _update_scan_actions | redesign_03.png
+[  31% ] _update_scan_actions | redesign_04.png
+[  32% ] _update_scan_actions | redesign_05.png
+[  33% ] _update_scan_actions | reload.png
+[  34% ] _update_scan_actions | runner_daily.png
+[  34% ] _update_scan_actions | runner_new_actions_01.png
+[  35% ] _update_scan_actions | runner_new_parts_01.png
+[  36% ] _update_scan_actions | runner_new_parts_02.png
+[  37% ] _update_scan_actions | runner_new_parts_03.png
+[  37% ] _update_scan_actions | runner_parts.png
+[  38% ] _update_scan_actions | runner_receipt.png
+[  39% ] _update_scan_actions | sorting.png
+[  40% ] _update_scan_actions | redesign_01.png
+[  40% ] _update_scan_actions | redesign_02.png
+[  41% ] _update_scan_actions | redesign_03.png
+[  42% ] _update_scan_actions | redesign_04.png
+[  43% ] _update_scan_actions | redesign_05.png
+[  43% ] _update_scan_actions | runner_floor_mimics.png
+[  44% ] _update_scan_actions | runner_forms.png
+[  45% ] _update_scan_actions | runner_new_echoes_01.png
+[  46% ] _update_scan_actions | runner_new_echoes_02.png
+[  46% ] _update_scan_actions | runner_new_floors_01.png
+[  47% ] _update_scan_actions | runner_new_floors_02.png
+[  48% ] _update_scan_actions | runner_new_stage_01.png
+[  49% ] _update_scan_actions | runner_new_stage_02.png
+[  50% ] _update_scan_actions | runner_unlatch.png
+[  50% ] _update_scan_actions | slash.png
+[  51% ] _update_scan_actions | attack.png
+[  52% ] _update_scan_actions | hurt.png
+[  53% ] _update_scan_actions | idle.png
+[  53% ] _update_scan_actions | attack_heavy_1.png
+[  54% ] _update_scan_actions | attack_light_1.png
+[  55% ] _update_scan_actions | drone.png
+[  56% ] _update_scan_actions | drone.svg
+[  56% ] _update_scan_actions | hurt_1.png
+[  57% ] _update_scan_actions | idle_1.png
+[  58% ] _update_scan_actions | poster.png
+[  59% ] _update_scan_actions | sensor.png
+[  59% ] _update_scan_actions | skill_1.png
+[  60% ] _update_scan_actions | attack_heavy_1.png
+[  61% ] _update_scan_actions | attack_heavy_2.png
+[  62% ] _update_scan_actions | attack_light_1.png
+[  62% ] _update_scan_actions | attack_light_2.png
+[  63% ] _update_scan_actions | down_1.png
+[  64% ] _update_scan_actions | hurt_1.png
+[  65% ] _update_scan_actions | hurt_2.png
+[  65% ] _update_scan_actions | idle_1.png
+[  66% ] _update_scan_actions | idle_2.png
+[  67% ] _update_scan_actions | poster.png
+[  68% ] _update_scan_actions | skill_1.png
+[  68% ] _update_scan_actions | skill_2.png
+[  69% ] _update_scan_actions | attack_heavy_1.png
+[  70% ] _update_scan_actions | attack_light_1.png
+[  71% ] _update_scan_actions | hurt_1.png
+[  71% ] _update_scan_actions | idle_1.png
+[  72% ] _update_scan_actions | poster.png
+[  73% ] _update_scan_actions | skill_1.png
+[  74% ] _update_scan_actions | 01-swiss-industrial.png
+[  75% ] _update_scan_actions | 02-constructivist-risograph.png
+[  75% ] _update_scan_actions | 03-halftone-impact.png
+[  76% ] _update_scan_actions | 04-ink-and-gouache.png
+[  77% ] _update_scan_actions | 05-blueprint-terminal.png
+[  78% ] _update_scan_actions | 06-neon-cel.png
+[  78% ] _update_scan_actions | overview.png
+[  79% ] _update_scan_actions | 01-人物立绘.png
+[  80% ] _update_scan_actions | 01-跃迁立绘.png
+[  81% ] _update_scan_actions | 02-人物立绘.png
+[  81% ] _update_scan_actions | 02-跃迁立绘.png
+[  82% ] _update_scan_actions | 03-人物立绘.png
+[  83% ] _update_scan_actions | 03-跃迁立绘.png
+[  84% ] _update_scan_actions | 三人跃迁立绘预览.jpg
+[  84% ] _update_scan_actions | overview.png
+[  85% ] _update_scan_actions | S-01-干员立绘.png
+[  86% ] _update_scan_actions | 原画与试作.jpg
+[  87% ] _update_scan_actions | 参考干员与试作.jpg
+[  87% ] _update_scan_actions | comparison.png
+[  88% ] _update_scan_actions | style-neighbors.png
+[  89% ] _update_scan_actions | s_01-idle-64.png
+[  90% ] _update_scan_actions | s_01-mini.png
+[  90% ] _update_scan_actions | S-01-人物立绘.png
+[  91% ] _update_scan_actions | S-01-跃迁立绘.png
+[  92% ] _update_scan_actions | 01-main.png
+[  93% ] _update_scan_actions | 02-five-part-layout.png
+[  93% ] _update_scan_actions | kit-01-observation.png
+[  94% ] _update_scan_actions | kit-02-impact.png
+[  95% ] _update_scan_actions | kit-03-low-light.png
+[  96% ] _update_scan_actions | kit-04-overdrive.png
+[  96% ] _update_scan_actions | kit-05-protection-support.png
+[  97% ] _update_scan_actions | r02_09-螺丝滚走了.png
+[  98% ] _update_scan_actions | icon.svg
+[ DONE ] _update_scan_actions
+
+[   0% ] reimport | Started 正在导入或重新导入资产 (131 steps)
+[   0% ] reimport | 正在准备重新导入文件……
+[   0% ] reimport | 正在准备重新导入文件……
+[   1% ] reimport | 正在准备重新导入文件……
+[   2% ] reimport | 正在准备重新导入文件……
+[   3% ] reimport | 正在准备重新导入文件……
+[   3% ] reimport | 正在准备重新导入文件……
+[   4% ] reimport | 正在准备重新导入文件……
+[   5% ] reimport | 正在准备重新导入文件……
+[   6% ] reimport | 正在准备重新导入文件……
+[   6% ] reimport | 正在准备重新导入文件……
+[   7% ] reimport | 正在准备重新导入文件……
+[   8% ] reimport | 正在准备重新导入文件……
+[   9% ] reimport | 正在准备重新导入文件……
+[   9% ] reimport | 正在准备重新导入文件……
+[  10% ] reimport | 正在准备重新导入文件……
+[  11% ] reimport | 正在准备重新导入文件……
+[  12% ] reimport | 正在准备重新导入文件……
+[  12% ] reimport | 正在准备重新导入文件……
+[  13% ] reimport | 正在准备重新导入文件……
+[  14% ] reimport | 正在准备重新导入文件……
+[  15% ] reimport | 正在准备重新导入文件……
+[  15% ] reimport | 正在准备重新导入文件……
+[  16% ] reimport | 正在准备重新导入文件……
+[  17% ] reimport | 正在准备重新导入文件……
+[  18% ] reimport | 正在准备重新导入文件……
+[  18% ] reimport | 正在准备重新导入文件……
+[  19% ] reimport | 正在准备重新导入文件……
+[  20% ] reimport | 正在准备重新导入文件……
+[  21% ] reimport | 正在准备重新导入文件……
+[  21% ] reimport | 正在准备重新导入文件……
+[  22% ] reimport | 正在准备重新导入文件……
+[  23% ] reimport | 正在准备重新导入文件……
+[  24% ] reimport | 正在准备重新导入文件……
+[  25% ] reimport | 正在准备重新导入文件……
+[  25% ] reimport | 正在准备重新导入文件……
+[  26% ] reimport | 正在准备重新导入文件……
+[  27% ] reimport | 正在准备重新导入文件……
+[  28% ] reimport | 正在准备重新导入文件……
+[  28% ] reimport | 正在准备重新导入文件……
+[  29% ] reimport | 正在准备重新导入文件……
+[  30% ] reimport | 正在准备重新导入文件……
+[  31% ] reimport | 正在准备重新导入文件……
+[  31% ] reimport | 正在准备重新导入文件……
+[  32% ] reimport | 正在准备重新导入文件……
+[  33% ] reimport | 正在准备重新导入文件……
+[  34% ] reimport | 正在准备重新导入文件……
+[  34% ] reimport | 正在准备重新导入文件……
+[  35% ] reimport | 正在准备重新导入文件……
+[  36% ] reimport | 正在准备重新导入文件……
+[  37% ] reimport | 正在准备重新导入文件……
+[  37% ] reimport | 正在准备重新导入文件……
+[  38% ] reimport | 正在准备重新导入文件……
+[  39% ] reimport | 正在准备重新导入文件……
+[  40% ] reimport | 正在准备重新导入文件……
+[  40% ] reimport | 正在准备重新导入文件……
+[  41% ] reimport | 正在准备重新导入文件……
+[  42% ] reimport | 正在准备重新导入文件……
+[  43% ] reimport | 正在准备重新导入文件……
+[  43% ] reimport | 正在准备重新导入文件……
+[  44% ] reimport | 正在准备重新导入文件……
+[  45% ] reimport | 正在准备重新导入文件……
+[  46% ] reimport | 正在准备重新导入文件……
+[  46% ] reimport | 正在准备重新导入文件……
+[  47% ] reimport | 正在准备重新导入文件……
+[  48% ] reimport | 正在准备重新导入文件……
+[  49% ] reimport | 正在准备重新导入文件……
+[  50% ] reimport | 正在准备重新导入文件……
+[  50% ] reimport | 正在准备重新导入文件……
+[  51% ] reimport | 正在准备重新导入文件……
+[  52% ] reimport | 正在准备重新导入文件……
+[  53% ] reimport | 正在准备重新导入文件……
+[  53% ] reimport | 正在准备重新导入文件……
+[  54% ] reimport | 正在准备重新导入文件……
+[  55% ] reimport | 正在准备重新导入文件……
+[  56% ] reimport | 正在准备重新导入文件……
+[  56% ] reimport | 正在准备重新导入文件……
+[  57% ] reimport | 正在准备重新导入文件……
+[  58% ] reimport | 正在准备重新导入文件……
+[  59% ] reimport | 正在准备重新导入文件……
+[  59% ] reimport | 正在准备重新导入文件……
+[  60% ] reimport | 正在准备重新导入文件……
+[  61% ] reimport | 正在准备重新导入文件……
+[  62% ] reimport | 正在准备重新导入文件……
+[  62% ] reimport | 正在准备重新导入文件……
+[  63% ] reimport | 正在准备重新导入文件……
+[  64% ] reimport | 正在准备重新导入文件……
+[  65% ] reimport | 正在准备重新导入文件……
+[  65% ] reimport | 正在准备重新导入文件……
+[  66% ] reimport | 正在准备重新导入文件……
+[  67% ] reimport | 正在准备重新导入文件……
+[  68% ] reimport | 正在准备重新导入文件……
+[  68% ] reimport | 正在准备重新导入文件……
+[  69% ] reimport | 正在准备重新导入文件……
+[  70% ] reimport | 正在准备重新导入文件……
+[  71% ] reimport | 正在准备重新导入文件……
+[  71% ] reimport | 正在准备重新导入文件……
+[  72% ] reimport | 正在准备重新导入文件……
+[  73% ] reimport | 正在准备重新导入文件……
+[  74% ] reimport | 正在准备重新导入文件……
+[  75% ] reimport | 正在准备重新导入文件……
+[  75% ] reimport | 正在准备重新导入文件……
+[  76% ] reimport | 正在准备重新导入文件……
+[  77% ] reimport | 正在准备重新导入文件……
+[  78% ] reimport | 正在准备重新导入文件……
+[  78% ] reimport | 正在准备重新导入文件……
+[  79% ] reimport | 正在准备重新导入文件……
+[  80% ] reimport | 正在准备重新导入文件……
+[  81% ] reimport | 正在准备重新导入文件……
+[  81% ] reimport | 正在准备重新导入文件……
+[  82% ] reimport | 正在准备重新导入文件……
+[  83% ] reimport | 正在准备重新导入文件……
+[  84% ] reimport | 正在准备重新导入文件……
+[  84% ] reimport | 正在准备重新导入文件……
+[  85% ] reimport | 正在准备重新导入文件……
+[  86% ] reimport | 正在准备重新导入文件……
+[  87% ] reimport | 正在准备重新导入文件……
+[  87% ] reimport | 正在准备重新导入文件……
+[  88% ] reimport | 正在准备重新导入文件……
+[  89% ] reimport | 正在准备重新导入文件……
+[  90% ] reimport | 正在准备重新导入文件……
+[  90% ] reimport | 正在准备重新导入文件……
+[  91% ] reimport | 正在准备重新导入文件……
+[  92% ] reimport | 正在准备重新导入文件……
+[  93% ] reimport | 正在准备重新导入文件……
+[  93% ] reimport | 正在准备重新导入文件……
+[  94% ] reimport | 正在准备重新导入文件……
+[  95% ] reimport | 正在准备重新导入文件……
+[  96% ] reimport | 正在准备重新导入文件……
+[  96% ] reimport | 正在准备重新导入文件……
+[  97% ] reimport | 正在准备重新导入文件……
+[  98% ] reimport | 正在准备重新导入文件……
+[   0% ] reimport | 正在执行重新导入的前置操作……
+[   0% ] reimport | skill_1.png
+[   0% ] reimport | poster.png
+[   1% ] reimport | idle_1.png
+[   2% ] reimport | hurt_1.png
+[   3% ] reimport | attack_light_1.png
+[   3% ] reimport | attack_heavy_1.png
+[   4% ] reimport | skill_2.png
+[   5% ] reimport | skill_1.png
+[   6% ] reimport | poster.png
+[   6% ] reimport | idle_2.png
+[   7% ] reimport | idle_1.png
+[   8% ] reimport | hurt_2.png
+[   9% ] reimport | hurt_1.png
+[   9% ] reimport | down_1.png
+[  10% ] reimport | attack_light_2.png
+[  11% ] reimport | attack_light_1.png
+[  12% ] reimport | attack_heavy_2.png
+[  12% ] reimport | attack_heavy_1.png
+[  13% ] reimport | skill_1.png
+[  14% ] reimport | sensor.png
+[  15% ] reimport | poster.png
+[  15% ] reimport | idle_1.png
+[  16% ] reimport | hurt_1.png
+[  17% ] reimport | drone.svg
+[  18% ] reimport | drone.png
+[  18% ] reimport | attack_light_1.png
+[  19% ] reimport | attack_heavy_1.png
+[  20% ] reimport | idle.png
+[  21% ] reimport | hurt.png
+[  21% ] reimport | attack.png
+[  22% ] reimport | slash.png
+[  23% ] reimport | runner_unlatch.png
+[  24% ] reimport | icon.svg
+[  25% ] reimport | r02_09-螺丝滚走了.png
+[  25% ] reimport | kit-05-protection-support.png
+[  26% ] reimport | kit-04-overdrive.png
+[  27% ] reimport | kit-03-low-light.png
+[  28% ] reimport | kit-02-impact.png
+[  28% ] reimport | kit-01-observation.png
+[  29% ] reimport | 02-five-part-layout.png
+[  30% ] reimport | 01-main.png
+[  31% ] reimport | S-01-跃迁立绘.png
+[  31% ] reimport | S-01-人物立绘.png
+[  32% ] reimport | s_01-mini.png
+[  33% ] reimport | s_01-idle-64.png
+[  34% ] reimport | style-neighbors.png
+[  34% ] reimport | comparison.png
+[  35% ] reimport | 参考干员与试作.jpg
+[  36% ] reimport | 01-swiss-industrial.png
+[  37% ] reimport | 02-constructivist-risograph.png
+[  37% ] reimport | 03-halftone-impact.png
+[  38% ] reimport | 04-ink-and-gouache.png
+[  39% ] reimport | 05-blueprint-terminal.png
+[  40% ] reimport | 06-neon-cel.png
+[  40% ] reimport | overview.png
+[  41% ] reimport | 01-人物立绘.png
+[  42% ] reimport | 01-跃迁立绘.png
+[  43% ] reimport | 02-人物立绘.png
+[  43% ] reimport | 02-跃迁立绘.png
+[  44% ] reimport | 03-人物立绘.png
+[  45% ] reimport | 03-跃迁立绘.png
+[  46% ] reimport | 三人跃迁立绘预览.jpg
+[  46% ] reimport | overview.png
+[  47% ] reimport | S-01-干员立绘.png
+[  48% ] reimport | 原画与试作.jpg
+[  49% ] reimport | kit_02.png
+[  50% ] reimport | kit_01.png
+[  50% ] reimport | hood.png
+[  51% ] reimport | barrier.png
+[  52% ] reimport | aimed_shot.png
+[  53% ] reimport | reload.svg
+[  53% ] reimport | drone_sync.svg
+[  54% ] reimport | drone_guard.svg
+[  55% ] reimport | blade_ready.svg
+[  56% ] reimport | blade_guard.svg
+[  56% ] reimport | barrier.svg
+[  57% ] reimport | elements_02.png
+[  58% ] reimport | elements_01.png
+[  59% ] reimport | salvo.png
+[  59% ] reimport | runner_new_support.png
+[  60% ] reimport | runner_loose_screw.png
+[  61% ] reimport | floor_stencil.svg
+[  62% ] reimport | stage.svg
+[  62% ] reimport | battle_plate.png
+[  63% ] reimport | aimed_shot.svg
+[  64% ] reimport | drone_laser.svg
+[  65% ] reimport | drone_laser_heavy.svg
+[  65% ] reimport | heavy_cleave.svg
+[  66% ] reimport | pulse.svg
+[  67% ] reimport | slash_arc.svg
+[  68% ] reimport | embrace.png
+[  68% ] reimport | overclock.png
+[  69% ] reimport | redesign_01.png
+[  70% ] reimport | redesign_02.png
+[  71% ] reimport | redesign_03.png
+[  71% ] reimport | redesign_04.png
+[  72% ] reimport | redesign_05.png
+[  73% ] reimport | repair.png
+[  74% ] reimport | runner_new_stage_02.png
+[  75% ] reimport | runner_new_stage_01.png
+[  75% ] reimport | runner_new_floors_02.png
+[  76% ] reimport | runner_new_floors_01.png
+[  77% ] reimport | runner_new_echoes_02.png
+[  78% ] reimport | runner_new_echoes_01.png
+[  78% ] reimport | runner_forms.png
+[  79% ] reimport | runner_floor_mimics.png
+[  80% ] reimport | redesign_05.png
+[  81% ] reimport | redesign_04.png
+[  81% ] reimport | redesign_03.png
+[  82% ] reimport | redesign_02.png
+[  83% ] reimport | redesign_01.png
+[  84% ] reimport | sorting.png
+[  84% ] reimport | runner_receipt.png
+[  85% ] reimport | runner_parts.png
+[  86% ] reimport | kit_03.png
+[  87% ] reimport | kit_04.png
+[  87% ] reimport | kit_05.png
+[  88% ] reimport | petting.png
+[  89% ] reimport | protect.png
+[  90% ] reimport | pulse.png
+[  90% ] reimport | redesign_01.png
+[  91% ] reimport | redesign_02.png
+[  92% ] reimport | redesign_03.png
+[  93% ] reimport | redesign_04.png
+[  93% ] reimport | redesign_05.png
+[  94% ] reimport | reload.png
+[  95% ] reimport | runner_daily.png
+[  96% ] reimport | runner_new_actions_01.png
+[  96% ] reimport | runner_new_parts_01.png
+[  97% ] reimport | runner_new_parts_02.png
+[  98% ] reimport | runner_new_parts_03.png
+[  99% ] reimport | 正在结束资产导入……
+[ DONE ] reimport
+
+[   0% ] reimport | Started 正在导入或重新导入资产 (131 steps)
+[   0% ] reimport | 正在执行重新导入的后置操作……
+[ DONE ] reimport
+
+[   0% ] loading_editor_layout | Started 正在加载编辑器 (5 steps)
+[   0% ] loading_editor_layout | 正在加载编辑器布局……
+[  16% ] loading_editor_layout | 正在加载停靠面板……
+[ DONE ] loading_editor_layout
+

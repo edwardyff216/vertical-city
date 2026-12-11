@@ -32,6 +32,8 @@ signal map_opened(can_select_next: bool)
 signal map_closed()
 @warning_ignore("unused_signal")
 signal map_node_selected(node_pos: Vector2i)
+signal location_selected(location_id: String)
+signal location_travel_requested(location_id: String)
 @warning_ignore("unused_signal")
 signal map_updated()
 

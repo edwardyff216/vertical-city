@@ -241,7 +241,8 @@ func _check_map(page: Control, run: RunState, read_only: bool) -> void:
 	var frontier: Array[Vector2i] = _positions(run.get_available_next_nodes())
 	check(buttons.size() == frontier.size() + run.visited_nodes.size(), "UI contains exactly history and frontier")
 	for pos: Vector2i in run.visited_nodes:
-		check(buttons.has(pos) and buttons[pos].disabled, "travelled room cannot be selected: %s" % pos)
+		var revisitable: bool = not read_only and preload("res://scripts/data/tower_locations.gd").patrol_marker(run, run.get_map_node(pos), false)
+		check(buttons.has(pos) and buttons[pos].disabled != revisitable, "only the patrol is revisitable from the main map: %s" % pos)
 	for pos: Vector2i in frontier:
 		check(buttons.has(pos) and buttons[pos].disabled == read_only, "frontier enabled only during room selection: %s" % pos)
 	for pos: Vector2i in buttons:
@@ -278,7 +279,12 @@ func map_room_flow() -> bool:
 		main.free()
 		return false
 	buttons[entry.get_pos()].pressed.emit()
-	check(main.get("screen_name") == "combat", "clicking the entry opens the real room")
+	check(main.get("screen_name") == "location", "clicking the entry opens the real location")
+	var speaker: Button = main.get("screen").find_child("Speak", true, false)
+	check(speaker != null, "patrol appears as a selectable character")
+	if speaker != null:
+		speaker.pressed.emit()
+	check(_press(main.get("screen"), "进入遭遇"), "the dialogue opens the real battle")
 	EventBus.map_opened.emit(false)
 	var preview: Control = main.get("map_preview")
 	if preview == null:
@@ -300,6 +306,9 @@ func map_room_flow() -> bool:
 		if not controller.play_card(strike, enemy.index):
 			break
 	check(main.get("screen_name") == "reward", "battle opens rewards before the map")
+	check(run.location_record("f01_patrol").get("outcome", "") == "physical" and int(run.stats.enemies_killed) == 1,
+		"the physical resolution records one kill and a damaged patrol")
+	check(run.san == 4, "physical resolution increases 01 SAN once")
 	check(_press(main.get("screen"), "继续前进"), "skip remaining rewards")
 	check(main.get("screen_name") == "map", "finishing rewards automatically opens the map")
 	var page: Control = main.get("screen")

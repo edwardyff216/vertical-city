@@ -1,0 +1,23 @@
+Godot Engine v4.8.stable.steam.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070
+
+Movie Maker mode enabled, recording movie in 1280×720 @ 30 FPS...
+=== sljt Screenshot Capture (display=Windows, size=1280x720) ===
+Movie chapter at frame 109: F01 区域图与当前地点
+Movie chapter at frame 184: 点选目的地之后的旅行状态
+Movie chapter at frame 233: 途中停留，保留目的地
+Movie chapter at frame 345: 前往工具间并点击保管员
+Movie chapter at frame 484: 返回值班台并点击巡管工
+Movie chapter at frame 559: 直接点选同场值班员
+Movie chapter at frame 698: 02 · 巡检口
+Movie chapter at frame 793: 02 · 职业操作与双条 HUD
+Movie chapter at frame 868: 出牌后交涉，消耗同一回合能量
+Native resume | turn, player HP, enemy HP, energy, player resolve, enemy resolve = [1, 75, 31, 1, 9, 6]
+Movie chapter at frame 1083: 02 · negotiation
+Movie chapter at frame 1195: 02 · 回访
+Native flow 02 | outcome=negotiation SAN=35 kills=0
+Movie chapter at frame 1334: 已开放的内通道和值守员
+Movie chapter at frame 1409: 进入内通道，显示房间探索
+Movie chapter at frame 1484: 退出内通道，回到区域图
+
+=== Capture Summary: captured=14 skipped=0 failed=0 ===

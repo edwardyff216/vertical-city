@@ -2,11 +2,16 @@ extends Control
 ## 主场景拥有当前画面和战斗控制器。未完成的战斗从进房前的同一 RNG 状态重开。
 const EncounterTable = preload("res://scripts/data/encounters_data.gd")
 const GridEvents = preload("res://scripts/map/grid_event_rules.gd")
+const Locations = preload("res://scripts/data/tower_locations.gd")
+const Dialogue = preload("res://scripts/combat/dialogue_encounter.gd")
 const SCREEN_PATHS: Dictionary = {
 	"main_menu": "screens/title_screen",
 	"char_select": "screens/char_select_screen",
 	"neow": "screens/neow_screen",
 	"map": "screens/map_screen",
+	"region_map": "screens/region_map_screen",
+	"travel_stop": "screens/travel_stop_screen",
+	"location": "screens/location_screen",
 	"combat": "combat/combat_screen",
 	"reward": "combat/reward_overlay",
 	"boss_foyer": "screens/boss_foyer_screen",
@@ -33,6 +38,7 @@ var top_bar: Control
 var map_preview: Control
 var map_return_focus: Control
 var settings: Control
+var _dialogue_save_pending: bool = false
 
 
 func _ready() -> void:
@@ -46,9 +52,12 @@ func _ready() -> void:
 	EventBus.map_opened.connect(_open_map)
 	EventBus.map_closed.connect(_close_map)
 	EventBus.map_node_selected.connect(_select_node)
+	EventBus.location_selected.connect(_select_location)
+	EventBus.location_travel_requested.connect(_travel_to)
 	EventBus.modal_requested.connect(_open_modal)
 	EventBus.modal_closed.connect(_close_modal)
 	EventBus.combat_ended.connect(_combat_ended)
+	EventBus.combat_state_changed.connect(_queue_dialogue_save)
 	EventBus.room_completed.connect(_room_completed)
 	EventBus.run_ended.connect(_run_ended)
 	show_screen("main_menu")
@@ -73,6 +82,9 @@ func _discard(node: Node) -> void:
 
 
 func show_screen(id: String, params: Dictionary = {}) -> void:
+	var run: RunState = RunManager.run
+	if id == "map" and Locations.uses_region(run) and not bool(run.travel.get("inside", false)):
+		id = "region_map"
 	if id == "settings":
 		_open_modal(id, params)
 		return
@@ -90,7 +102,6 @@ func show_screen(id: String, params: Dictionary = {}) -> void:
 		_discard(controller)
 		controller = null
 	screen_name = id
-	var run: RunState = RunManager.run
 	var in_run: bool = RunManager.is_run_active and id not in ["main_menu", "char_select", "compendium", "history", "run_over"]
 	RunManager.floor_clock_running = in_run and id not in ["neow", "departure"]
 	$TopBarLayer.visible = in_run
@@ -101,6 +112,8 @@ func show_screen(id: String, params: Dictionary = {}) -> void:
 			encounter_id = _choose_encounter(run)
 		run.current_room_data["combat_params"] = params.duplicate(true)
 		run.current_room_data["combat_params"]["encounter_id"] = encounter_id
+		if str(params.get("location_id", "")) == Locations.PATROL and encounter_id == Locations.PATROL and run.uses_runner_cards():
+			Dialogue.start(run)
 		RunManager.save_current_run()
 		var combat_script: GDScript = load("res://scripts/combat/combat_controller.gd") as GDScript
 		controller = combat_script.new() as Node
@@ -134,8 +147,26 @@ func show_screen(id: String, params: Dictionary = {}) -> void:
 	elif id == "run_over" and bool(params.get("victory", false)):
 		music = "victory"
 	EventBus.bgm_requested.emit(music, 0.6)
+	if id in ["map", "region_map", "location", "travel_stop"]:
+		EventBus.map_updated.emit()
 	if in_run:
 		RunManager.resolve_pending_relic_choices.call_deferred()
+	if id == "region_map" and run.travel.has("destination"):
+		_complete_travel.call_deferred(run, screen)
+
+
+func _queue_dialogue_save() -> void:
+	if (not _dialogue_save_pending and screen_name == "combat" and is_instance_valid(controller)
+			and controller.state != null and controller.state.is_player_turn and not controller.actions.is_busy()
+			and not Dialogue.progress(controller.state.run).is_empty()):
+		_dialogue_save_pending = true
+		_save_dialogue_turn.call_deferred(controller)
+
+
+func _save_dialogue_turn(expected: Node) -> void:
+	_dialogue_save_pending = false
+	if is_instance_valid(expected) and controller == expected:
+		RunManager.save_current_run()
 
 
 func _request_new_run() -> void:
@@ -151,7 +182,9 @@ func _request_new_run() -> void:
 func _embark(character: int, ascension: int, seed_text: String) -> void:
 	if character not in [STS.CharacterClass.IRONCLAD, STS.CharacterClass.DEFECT, STS.CharacterClass.SILENT]:
 		return
-	RunManager.start_new_run(character, ascension, seed_text)
+	var run: RunState = RunManager.start_new_run(character, ascension, seed_text, false)
+	run.travel = {"position": Locations.LANDING, "inside": false}
+	RunManager.save_current_run()
 	show_screen("neow")
 
 
@@ -160,6 +193,10 @@ func _continue_game() -> void:
 	if run == null:
 		if screen_name != "run_over":
 			EventBus.toast_requested.emit("未能读取行动存档", ThemeFactory.TEXT_GOLD)
+	elif Locations.uses_region(run) and run.travel.has("destination"):
+		show_screen("travel_stop" if run.travel.has("interruption") else "region_map")
+	elif Locations.active_floor(run) and Locations.PLACES.has(run.open_location_id):
+		show_screen("location", {"location_id": run.open_location_id})
 	elif run.room_completed:
 		show_screen("map")
 	elif run.current_room_data.has("rewards"):
@@ -170,6 +207,8 @@ func _continue_game() -> void:
 		show_screen("departure")
 	elif run.current_room_data.has("combat_params"):
 		show_screen("combat", run.current_room_data["combat_params"])
+	elif run.current_room_data.has("location_id") and Locations.active_floor(run):
+		show_screen("map")
 	else:
 		_enter_room(run)
 
@@ -184,7 +223,71 @@ func _select_node(pos: Vector2i) -> void:
 		_enter_room(run)
 
 
+func _select_location(id: String) -> void:
+	var run: RunState = RunManager.run
+	if screen_name != "map" or settings != null or run == null or not Locations.active_floor(run) or Locations.uses_region(run):
+		return
+	if id == Locations.PATROL and not run.locations.has(id):
+		return
+	if Locations.PLACES.has(id):
+		_open_location(run, id)
+
+
+func _travel_to(id: String) -> void:
+	var run: RunState = RunManager.run
+	if screen_name != "region_map" or settings != null or not Locations.can_travel(run, id) or run.travel.has("destination"):
+		return
+	run.travel["destination"] = id
+	RunManager.save_current_run()
+	show_screen("region_map")
+
+
+func _complete_travel(run: RunState, source: Control) -> void:
+	if DisplayServer.get_name() != "headless":
+		await get_tree().create_timer(0.60).timeout
+	if not is_instance_valid(source) or RunManager.run != run or screen != source or screen_name != "region_map":
+		return
+	var id: String = str(run.travel.get("destination", ""))
+	if not Locations.can_travel(run, id):
+		run.travel.erase("destination")
+		RunManager.save_current_run()
+		show_screen("region_map")
+		return
+	var incident: String = Locations.transit_event(run, id)
+	if not incident.is_empty():
+		run.travel["interruption"] = incident
+		RunManager.save_current_run()
+		show_screen("travel_stop")
+		return
+	run.travel.erase("destination")
+	var place: Dictionary = Locations.PLACES[id]
+	if bool(place.get("enter_room", false)) and not run.locations.has(id):
+		var room: MapNodeData = run.get_grid_entrance()
+		if room == null or RunManager.enter_map_node(room.get_pos(), false) == null:
+			RunManager.save_current_run()
+			show_screen("region_map")
+			EventBus.toast_requested.emit("巡检口暂时无法进入", ThemeFactory.TEXT_GOLD)
+			return
+		run.travel["position"] = id
+		_enter_room(run)
+		return
+	run.travel["position"] = id
+	_open_location(run, id)
+
+
+func _open_location(run: RunState, id: String) -> void:
+	run.open_location_id = id
+	RunManager.save_current_run()
+	show_screen("location", {"location_id": id})
+
+
 func _enter_room(run: RunState) -> void:
+	if Locations.patrol_marker(run, run.get_map_node(run.current_node_pos), true):
+		var patrol: Dictionary = run.location_record(Locations.PATROL)
+		patrol.merge({"x": run.current_node_pos.x, "y": run.current_node_pos.y})
+		run.current_room_data["location_id"] = Locations.PATROL
+		_open_location(run, Locations.PATROL)
+		return
 	if run.current_room_type == STS.RoomType.EVENT and run.current_room_data.has("event_id"):
 		show_screen("event")
 		return
@@ -241,6 +344,29 @@ func _combat_ended(victory: bool, escaped: bool, stats: Dictionary) -> void:
 	var run: RunState = RunManager.run
 	var params: Dictionary = run.current_room_data.get("combat_params", {})
 	run.current_room_data.erase("combat_params")
+	var was_dual: bool = run.current_room_data.has(Dialogue.KEY)
+	run.current_room_data.erase(Dialogue.KEY)
+	var resolution: String = str(stats.get("dialogue_resolution", ""))
+	var san_change: int = 0
+	if params.has("location_id"):
+		var outcome: String = resolution
+		if outcome.is_empty():
+			outcome = "physical" if victory and not escaped else ("escaped" if escaped else "defeat")
+		run.location_record(str(params.location_id))["outcome"] = outcome
+		var key: String = "encounters_" + outcome
+		run.stats[key] = int(run.stats.get(key, 0)) + 1
+		if was_dual:
+			var previous: int = run.san
+			run.san = clampi(previous + int(RunState.Perception.OUTCOME_CHANGE.get(outcome, 0)), 0, 100)
+			san_change = run.san - previous
+	if Dialogue.REWARD.has(resolution):
+		var amount: int = int(Dialogue.REWARD[resolution])
+		var rewards := {"items": [{"kind": "gold", "amount": amount, "label_cn": "%d CR" % amount, "claimed": false}],
+			"resolution": resolution, "san_change": san_change}
+		run.current_room_data["rewards"] = rewards
+		RunManager.save_current_run()
+		show_screen("reward", rewards)
+		return
 	if victory and not escaped:
 		GridEvents.record_victory(run)
 	var challenge: bool = params.has("grid_challenge")
@@ -275,6 +401,8 @@ func _combat_ended(victory: bool, escaped: bool, stats: Dictionary) -> void:
 		return
 	var rewards: Dictionary = RewardGenerator.generate_combat_rewards(run, STS.RoomType.MONSTER if challenge else run.current_room_type,
 		run.is_burning_elite, int(stats.get("stolen_gold_recovered", 0)), str(params.get("reward_relic", "")))
+	if was_dual:
+		rewards["san_change"] = san_change
 	var items: Array = rewards["items"]
 	if params.has("reward_gold"):
 		for item: Dictionary in items.duplicate():
@@ -327,14 +455,16 @@ func _run_ended(_victory: bool, _score: int, summary: Dictionary) -> void:
 
 
 func _open_map(can_select: bool) -> void:
-	if screen_name == "map" or not RunManager.is_run_active:
+	if screen_name in ["map", "region_map"] or not RunManager.is_run_active:
 		return
 	if can_select and RunManager.run.room_completed:
 		show_screen("map")
 	elif map_preview == null:
 		map_return_focus = get_viewport().gui_get_focus_owner()
 		screen.process_mode = Node.PROCESS_MODE_DISABLED
-		map_preview = _make_ui("screens/map_screen")
+		var run: RunState = RunManager.run
+		var map_path: String = "screens/region_map_screen" if Locations.uses_region(run) and not bool(run.travel.get("inside", false)) else "screens/map_screen"
+		map_preview = _make_ui(map_path)
 		map_preview.call("setup", {"can_select_next": false})
 		$MapOverlayLayer.add_child(map_preview)
 		map_preview.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -352,6 +482,8 @@ func _close_map() -> void:
 
 func _open_modal(id: String, params: Dictionary) -> void:
 	if id == "settings" and settings == null:
+		if screen_name == "region_map" and RunManager.run.travel.has("destination"):
+			return
 		screen.process_mode = Node.PROCESS_MODE_DISABLED
 		settings = _make_ui("screens/settings_modal")
 		var options: Dictionary = params.duplicate()

@@ -36,6 +36,7 @@ func start_new_run(
 ) -> RunState:
 	var rs: RunState = RunState.new()
 	rs.character_class = clampi(char_class, 0, 3)
+	rs.san = RunState.Perception.initial_for(rs.character_class)
 	rs.ascension = clampi(ascension, 0, STS.MAX_ASCENSION)
 	rs.rng = RunRngSuite.new(seed_str)
 	rs.seed_str = rs.rng.seed_str

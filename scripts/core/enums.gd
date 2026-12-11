@@ -185,9 +185,9 @@ const CHARACTER_IDS: Dictionary = {
 }
 
 const CHARACTER_TITLES_CN: Dictionary = {
-	CharacterClass.IRONCLAD: "枪械型合成体。把后坐力传给肩架，在连续射击之间回收余热。",
-	CharacterClass.SILENT: "冷兵器型合成体。快拆刀架可以单手换刃，另一只手用来格挡。",
-	CharacterClass.DEFECT: "机械型合成体。用充能模块调度电弧、冷凝与防护回路。",
+	CharacterClass.IRONCLAD: "枪械型合成体。换装配件，管理弹量和后坐，在连续射击间回收余热。",
+	CharacterClass.SILENT: "万象拟态合成体。在本体、刃、门和兽之间变形，把借来的招式存进相册。",
+	CharacterClass.DEFECT: "无人机型合成体。部署三机编队，用巡航追击或切换护盾。",
 	CharacterClass.WATCHER: "旧型检修机体。用待机回收能量，在强攻或超限模式下释放。",
 }
 

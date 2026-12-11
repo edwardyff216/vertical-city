@@ -125,6 +125,11 @@ func _run_capture() -> void:
 
 
 func _dispatch_shot(shot_id: String) -> void:
+	if shot_id in ["location_flow_01", "location_flow_02", "location_flow_03"]:
+		var walk = preload("res://tests/capture_location_flow.gd").new()
+		if not await walk.capture(self, shot_id):
+			_failed += 1
+		return
 	if shot_id == "smoke_icon":
 		await _capture_smoke_icon()
 		return

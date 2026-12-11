@@ -1,0 +1,20 @@
+[
+  {
+    "table": "floors",
+    "valid": 12,
+    "invalid": 0,
+    "examples": []
+  },
+  {
+    "table": "events",
+    "valid": 301,
+    "invalid": 0,
+    "examples": []
+  },
+  {
+    "table": "cards",
+    "valid": 615,
+    "invalid": 0,
+    "examples": []
+  }
+]

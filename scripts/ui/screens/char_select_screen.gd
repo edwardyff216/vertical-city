@@ -24,8 +24,8 @@ const CHASSIS_FINISH: Dictionary = {
 
 const CHAR_ROLE_TAGS: Dictionary = {
 	STS.CharacterClass.IRONCLAD: "枪械 · 集火与压制",
-	STS.CharacterClass.DEFECT: "机械 · 充能模块与激发",
-	STS.CharacterClass.SILENT: "冷兵器 · 袖刃与连击",
+	STS.CharacterClass.DEFECT: "无人机 · 三机编队与追击",
+	STS.CharacterClass.SILENT: "万象拟态 · 变形与借招",
 }
 
 var _selected_class: int = STS.CharacterClass.IRONCLAD
@@ -54,8 +54,8 @@ var _hp_value_label: Label = null
 var _hp_note_label: Label = null
 var _gold_icon: IconDrawer = null
 var _gold_value_label: Label = null
-var _orb_pill: PanelContainer = null
-var _orb_pill_label: Label = null
+var _san_pill: PanelContainer = null
+var _san_pill_label: Label = null
 
 var _relic_frame: PanelContainer = null
 var _relic_icon: IconDrawer = null
@@ -290,17 +290,16 @@ func _build_ui() -> void:
 	_gold_value_label.add_theme_color_override("font_color", ThemeFactory.TEXT_GOLD)
 	gold_group.add_child(_gold_value_label)
 
-	_orb_pill = PanelContainer.new()
-	_orb_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_orb_pill.add_theme_stylebox_override(
+	_san_pill = PanelContainer.new()
+	_san_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_san_pill.add_theme_stylebox_override(
 		"panel",
 		ThemeFactory.create_badge_style(Color(0.12, 0.28, 0.46, 0.90), 8)
 	)
-	_orb_pill_label = Label.new()
-	_orb_pill_label.add_theme_font_size_override("font_size", 15)
-	_orb_pill_label.add_theme_color_override("font_color", ThemeFactory.TEXT_BLUE)
-	_orb_pill.add_child(_orb_pill_label)
-	stats_row.add_child(_orb_pill)
+	_san_pill_label = Label.new()
+	_san_pill_label.add_theme_font_size_override("font_size", 15)
+	_san_pill.add_child(_san_pill_label)
+	stats_row.add_child(_san_pill)
 
 	# 初始遗物展示框
 	_relic_frame = PanelContainer.new()
@@ -800,11 +799,9 @@ func _update_info_panel() -> void:
 
 	_gold_value_label.text = "%d" % STS.BASE_GOLD
 
-	# 充能球槽位（故障机器人）
-	var orb_slots: int = STS.get_starting_orb_slots(_selected_class)
-	_orb_pill.visible = orb_slots > 0
-	if orb_slots > 0:
-		_orb_pill_label.text = "初始充能模块槽位：%d" % orb_slots
+	var san: int = RunState.Perception.initial_for(_selected_class)
+	_san_pill_label.text = "初始 SAN %d" % san
+	_san_pill_label.add_theme_color_override("font_color", RunState.Perception.tint(san))
 
 	# 初始遗物
 	var relic_id: String = STS.get_starting_relic_id(_selected_class, true)

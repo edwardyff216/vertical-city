@@ -132,7 +132,7 @@ func f00_supplies() -> bool:
 			if run.room_completed:
 				break
 			await get_tree().process_frame
-		if game.get("screen_name") != "map" or run.get_story_floor() != 1 or not run.room_completed:
+		if game.get("screen_name") != "region_map" or run.get_story_floor() != 1 or not run.room_completed:
 			problems.append("领取配给后未进入 F01 入口地图")
 			break
 		var correct: bool

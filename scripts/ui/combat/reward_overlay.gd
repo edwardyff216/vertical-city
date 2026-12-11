@@ -45,8 +45,16 @@ func _refresh() -> void:
 	var title := Label.new()
 	ThemeFactory.apply_title_label(title, 40)
 	title.text = "战斗奖励"
+	match str(_rewards.get("resolution", "")):
+		"negotiation": title.text = "交涉放行"
+		"mixed": title.text = "交战后放行"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_list.add_child(title)
+	if int(_rewards.get("san_change", 0)) != 0:
+		var san := Label.new()
+		san.text = "SAN %+d" % int(_rewards.san_change)
+		san.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_list.add_child(san)
 	var items: Array = _rewards.get("items", [])
 	var run: RunState = UIHelpers.get_run_manager().get("run")
 	var has_open_reward: bool = false
@@ -55,6 +63,8 @@ func _refresh() -> void:
 			continue
 		has_open_reward = true
 		var btn := Button.new()
+		if str(item.get("kind", "")) == "gold":
+			btn.name = "ClaimGold"
 		btn.text = UIHelpers.reward_label_cn(item)
 		btn.tooltip_text = UIHelpers.reward_tooltip(item, run)
 		btn.custom_minimum_size.y = 60

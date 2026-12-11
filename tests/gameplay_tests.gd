@@ -243,6 +243,18 @@ func full_run(character: int) -> bool:
 					problems.append("No reachable room in act %d floor %d" % [run.act, run.floor_num])
 					break
 				EventBus.map_node_selected.emit(node.get_pos())
+			"region_map":
+				if not run.travel.has("destination"):
+					var destination := "f01_patrol" if not run.locations.has("f01_patrol") else "f01_inner_gate"
+					EventBus.location_travel_requested.emit(destination)
+			"location":
+				var actor: Button = page.find_child("Speak", true, false)
+				if actor != null:
+					actor.pressed.emit()
+				if run.open_location_id == "f01_inner_gate":
+					check(_press_text(page, "进入内通道"), "advance through the interior gate")
+				else:
+					check(_press_text(page, "进入遭遇"), "advance from patrol dialogue")
 			"combat":
 				var fight: CombatController = main.get("controller")
 				var turns: int = 0

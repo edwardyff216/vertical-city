@@ -67,7 +67,7 @@ func expedition() -> bool:
 	game.call("_continue_game")
 	await get_tree().process_frame
 	run = RunManager.run
-	check(game.get("screen_name") == "map" and run.master_deck.size() == count + 1, "issued blueprint delivered on resume")
+	check(game.get("screen_name") == "region_map" and run.master_deck.size() == count + 1, "issued blueprint delivered on resume")
 	check(run.master_deck.back().def_id == "ember_round" and int(GameSettings.recovery_archive.credits) == 4, "correct card, charged once")
 	run.stats["enemies_killed"] = 7
 	RunManager.finish_run(false, false, "测试")

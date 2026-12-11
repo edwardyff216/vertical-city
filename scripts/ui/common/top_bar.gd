@@ -3,6 +3,7 @@ extends PanelContainer
 
 const INDUSTRIAL = preload("res://scripts/ui/combat/battle_ui_style.gd")
 const GridEvents = preload("res://scripts/map/grid_event_rules.gd")
+const Locations = preload("res://scripts/data/tower_locations.gd")
 const RELICS_PER_PAGE: int = 16
 
 var _regular_panel: StyleBox
@@ -81,6 +82,8 @@ func refresh() -> void:
 			max_hp = state.player.max_hp
 	_stat("hp", "%d / %d" % [hp, max_hp])
 	_stat("gold", "%d CR" % run.gold)
+	if run.uses_runner_cards():
+		_label(_row, "SAN %d" % run.san, RunState.Perception.tint(run.san))
 	var registry: Node = UIHelpers.get_registry()
 	for i: int in run.potions.size():
 		var pid: String = run.potions[i]
@@ -112,6 +115,9 @@ func refresh() -> void:
 			position_text = "门后房间" if int(run.current_room_data.get("midpoint_page", 0)) >= 3 else "防爆门外"
 	elif run.is_room_grid():
 		position_text = "入口" if run.visited_nodes.is_empty() else "第 %d 间" % run.visited_nodes.size()
+		if Locations.uses_region(run) and not bool(run.travel.get("inside", false)):
+			var place: Dictionary = Locations.PLACES.get(run.travel.get("position", Locations.LANDING), {})
+			position_text = str(place.get("name", position_text))
 	if run.is_tower_campaign():
 		position_text += "  " + str(run.narrative_floor_state().countdown)
 	_stat("floor", "%s · %s" % [run.get_location_name_cn(), position_text])
@@ -169,6 +175,8 @@ func _combat_row(run: RunState, state: CombatState) -> void:
 	data.add_theme_color_override("font_color", INDUSTRIAL.PAPER)
 	data.size_flags_horizontal = SIZE_EXPAND_FILL
 	_row.add_child(data)
+	if run.uses_runner_cards():
+		_label(_row, "SAN %d" % run.san, RunState.Perception.tint(run.san))
 	var actions := {
 		"map": func(): UIHelpers.get_event_bus().map_opened.emit(false),
 		"deck": func(): UIHelpers.get_event_bus().deck_view_requested.emit(STS.CardPile.MASTER, "牌组", run.master_deck),

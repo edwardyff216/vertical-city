@@ -1,0 +1,38 @@
+Godot Engine v4.8.stable.steam.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070
+
+=== sljt Screenshot Capture (display=Windows, size=1280x720) ===
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/A_01_region_map.png | F01 区域图与当前地点
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/A_01_travel.png | 点选目的地之后的旅行状态
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/A_01_travel_stop.png | 途中停留，保留目的地
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/A_01_tool_bay.png | 前往工具间并点击保管员
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/A_01_landing_worker.png | 返回值班台并点击巡管工
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/A_01_landing_clerk.png | 直接点选同场值班员
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/01_patrol_dialogue.png | 01 · 巡检口
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/01_combat.png | 01 · 职业操作与双条 HUD
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/01_resolution.png | 01 · physical
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/01_revisit.png | 01 · 回访
+Native flow 01 | outcome=physical SAN=4 kills=1
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/A_02_region_map.png | F01 区域图与当前地点
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/A_02_travel.png | 点选目的地之后的旅行状态
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/A_02_travel_stop.png | 途中停留，保留目的地
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/A_02_tool_bay.png | 前往工具间并点击保管员
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/A_02_landing_worker.png | 返回值班台并点击巡管工
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/A_02_landing_clerk.png | 直接点选同场值班员
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/02_patrol_dialogue.png | 02 · 巡检口
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/02_combat.png | 02 · 职业操作与双条 HUD
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/02_dialogue_turn.png | 出牌后交涉，消耗同一回合能量
+Native resume | turn, player HP, enemy HP, energy, player resolve, enemy resolve = [1, 75, 31, 1, 9, 6]
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/02_resolution.png | 02 · negotiation
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/02_revisit.png | 02 · 回访
+Native flow 02 | outcome=negotiation SAN=35 kills=0
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/A_02_gate.png | 已开放的内通道和值守员
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/A_02_inside.png | 进入内通道，显示房间探索
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/A_02_return.png | 退出内通道，回到区域图
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/03_patrol_dialogue.png | 03 · 巡检口
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/03_combat.png | 03 · 职业操作与双条 HUD
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/03_resolution.png | 03 · mixed
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-stage-a/03_revisit.png | 03 · 回访
+Native flow 03 | outcome=mixed SAN=98 kills=0
+
+=== Capture Summary: captured=28 skipped=0 failed=0 ===

@@ -1654,6 +1654,9 @@ func _gameplay_case(method: String, args: Array = [], fixture_name: String = "ga
 
 
 func _suite_combat() -> void:
+	for method: String in ["negotiation", "mixed"]:
+		await _gameplay_case("dual_encounter", [method], "location_flow_tests")
+	await _gameplay_case("resolve_can_run_out", [], "location_flow_tests")
 	await _gameplay_case("gun_rules", [], "runner_01_tests")
 	await _gameplay_case("drone_rules", [], "runner_02_tests")
 	await _gameplay_case("mimic_rules", [], "runner_03_tests")
@@ -1667,6 +1670,9 @@ func _suite_combat() -> void:
 
 
 func _suite_map() -> void:
+	await _gameplay_case("persistent_locations", [], "location_flow_tests")
+	await _gameplay_case("regional_travel", [], "location_flow_tests")
+	await _gameplay_case("san_identity", [], "location_flow_tests")
 	await _gameplay_case("floor_routes", [], "tower_grid_tests")
 	for method: String in ["event_mechanics", "challenge_flow"]:
 		await _gameplay_case(method, [], "grid_event_tests")

@@ -1,0 +1,25 @@
+Godot Engine v4.8.stable.steam.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070
+
+=== sljt Screenshot Capture (display=Windows, size=1280x720) ===
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-location-flow/01_floor_map.png | F01 地点图
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-location-flow/02_landing.png | 值班员交谈
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-location-flow/01_patrol_dialogue.png | 01 · 巡检口
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-location-flow/01_combat.png | 01 · 职业操作与双条 HUD
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-location-flow/01_resolution.png | 01 · physical
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-location-flow/01_revisit.png | 01 · 回访
+Native flow 01 | outcome=physical SAN=4 kills=1
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-location-flow/02_patrol_dialogue.png | 02 · 巡检口
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-location-flow/02_combat.png | 02 · 职业操作与双条 HUD
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-location-flow/02_dialogue_turn.png | 出牌后交涉，消耗同一回合能量
+Native resume | turn, player HP, enemy HP, energy, player resolve, enemy resolve = [1, 75, 31, 1, 9, 6]
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-location-flow/02_resolution.png | 02 · negotiation
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-location-flow/02_revisit.png | 02 · 回访
+Native flow 02 | outcome=negotiation SAN=35 kills=0
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-location-flow/03_patrol_dialogue.png | 03 · 巡检口
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-location-flow/03_combat.png | 03 · 职业操作与双条 HUD
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-location-flow/03_resolution.png | 03 · mixed
+Screenshot: D:/sljt/vertical-city/docs/audits/2026-12-11-location-flow/03_revisit.png | 03 · 回访
+Native flow 03 | outcome=mixed SAN=98 kills=0
+
+=== Capture Summary: captured=15 skipped=0 failed=0 ===

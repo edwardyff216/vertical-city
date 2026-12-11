@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070
+
+=== sljt Screenshot Capture (display=Windows, size=1280x720) ===
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/01_title.png | title
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/02_char_select.png | char_select
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/03_neow.png | neow
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/04_map.png | map
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/05_combat_ironclad.png | combat_ironclad
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/06_combat_silent.png | combat_silent
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/07_combat_defect.png | combat_defect
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/08_combat_watcher.png | combat_watcher
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/09_shop.png | shop
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/10_rest.png | rest
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/11_event.png | event
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/12_treasure.png | treasure
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/13_rewards.png | rewards
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/14_boss_heart.png | boss_heart
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/15_visuals_gallery.png | 程序化背景与角色/怪物精灵预览
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/16_boss_relic.png | boss_relic
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/17_compendium.png | compendium
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/18_history.png | history
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/19_settings.png | settings
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/20_run_over.png | run_over
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/21_card_grid.png | card_grid
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/22_boss_foyer.png | boss_foyer
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/23_midpoint.png | midpoint
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/24_grid_event.png | grid_event
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/25_departure.png | departure
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/26_noticeboard.png | noticeboard
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/27_noticeboard_drawer.png | noticeboard_drawer
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/28_element_combat.png | element_combat
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/29_boss_mirrors.png | boss_mirrors
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/30_sisyphus_f00.png | sisyphus_f00
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/31_slope_believer.png | slope_believer
+  [FAIL] Missing hover target in combat_card_flavor
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/33_combat_relic_flavor.png | combat_relic_flavor
+Screenshot: D:/sljt/.vc-audit-2c97c5e-temp/shots/34_combat_potion_flavor.png | combat_potion_flavor
+
+=== Capture Summary: captured=33 skipped=0 failed=1 ===
