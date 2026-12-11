@@ -1672,6 +1672,8 @@ func _suite_combat() -> void:
 func _suite_map() -> void:
 	await _gameplay_case("persistent_locations", [], "location_flow_tests")
 	await _gameplay_case("regional_travel", [], "location_flow_tests")
+	await _gameplay_case("legacy_regional_snapshots", [], "location_flow_tests")
+	await _gameplay_case("travel_speed_profile", [], "location_flow_tests")
 	await _gameplay_case("san_identity", [], "location_flow_tests")
 	await _gameplay_case("floor_routes", [], "tower_grid_tests")
 	for method: String in ["event_mechanics", "challenge_flow"]:

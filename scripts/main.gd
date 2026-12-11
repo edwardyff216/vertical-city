@@ -38,6 +38,7 @@ var top_bar: Control
 var map_preview: Control
 var map_return_focus: Control
 var settings: Control
+var _travel_return_focus: Control
 var _dialogue_save_pending: bool = false
 
 
@@ -47,6 +48,8 @@ func _ready() -> void:
 	$TopBarLayer.add_child(top_bar)
 	$ModalLayer.add_child(_make_ui("common/card_grid_modal"))
 	$ModalLayer.add_child(_make_ui("common/confirm_dialog"))
+	for modal: Control in $ModalLayer.get_children():
+		modal.visibility_changed.connect(_sync_travel_pause)
 	$TooltipAndToastLayer.add_child(_make_ui("common/tooltip_overlay"))
 	EventBus.screen_change_requested.connect(show_screen)
 	EventBus.map_opened.connect(_open_map)
@@ -105,7 +108,18 @@ func show_screen(id: String, params: Dictionary = {}) -> void:
 	var in_run: bool = RunManager.is_run_active and id not in ["main_menu", "char_select", "compendium", "history", "run_over"]
 	RunManager.floor_clock_running = in_run and id not in ["neow", "departure"]
 	$TopBarLayer.visible = in_run
+	top_bar.call("set_regional_view", id in ["region_map", "location", "travel_stop"])
 	var context: Dictionary = params.duplicate(false)
+	if id in ["region_map", "travel_stop"] and run.travel.has("destination") and not run.travel.has("route"):
+		var destination: String = str(run.travel.destination)
+		if Locations.can_travel(run, destination):
+			Locations.begin_route(run, destination, true)
+		else:
+			run.travel.erase("destination")
+			run.travel.erase("interruption")
+			id = "region_map"
+			screen_name = id
+		RunManager.save_current_run()
 	if id == "combat":
 		var encounter_id: String = str(params.get("encounter_id", ""))
 		if encounter_id.is_empty():
@@ -152,7 +166,11 @@ func show_screen(id: String, params: Dictionary = {}) -> void:
 	if in_run:
 		RunManager.resolve_pending_relic_choices.call_deferred()
 	if id == "region_map" and run.travel.has("destination"):
-		_complete_travel.call_deferred(run, screen)
+		if DisplayServer.get_name() == "headless":
+			_complete_travel.call_deferred(run, screen)
+		else:
+			screen.connect("travel_finished", _complete_travel.bind(run, screen))
+			_sync_travel_pause()
 
 
 func _queue_dialogue_save() -> void:
@@ -194,7 +212,14 @@ func _continue_game() -> void:
 		if screen_name != "run_over":
 			EventBus.toast_requested.emit("未能读取行动存档", ThemeFactory.TEXT_GOLD)
 	elif Locations.uses_region(run) and run.travel.has("destination"):
-		show_screen("travel_stop" if run.travel.has("interruption") else "region_map")
+		var destination: String = str(run.travel.destination)
+		if destination == str(run.travel.get("position", Locations.LANDING)) and Locations.can_travel(run, destination):
+			run.travel.erase("destination")
+			run.travel.erase("route")
+			run.travel.erase("interruption")
+			_open_location(run, destination)
+		else:
+			show_screen("travel_stop" if run.travel.has("interruption") else "region_map")
 	elif Locations.active_floor(run) and Locations.PLACES.has(run.open_location_id):
 		show_screen("location", {"location_id": run.open_location_id})
 	elif run.room_completed:
@@ -237,29 +262,35 @@ func _travel_to(id: String) -> void:
 	var run: RunState = RunManager.run
 	if screen_name != "region_map" or settings != null or not Locations.can_travel(run, id) or run.travel.has("destination"):
 		return
+	if id == str(run.travel.get("position", Locations.LANDING)):
+		_open_location(run, id)
+		return
 	run.travel["destination"] = id
+	Locations.begin_route(run, id)
 	RunManager.save_current_run()
 	show_screen("region_map")
 
 
 func _complete_travel(run: RunState, source: Control) -> void:
-	if DisplayServer.get_name() != "headless":
-		await get_tree().create_timer(0.60).timeout
 	if not is_instance_valid(source) or RunManager.run != run or screen != source or screen_name != "region_map":
 		return
 	var id: String = str(run.travel.get("destination", ""))
 	if not Locations.can_travel(run, id):
 		run.travel.erase("destination")
+		run.travel.erase("route")
 		RunManager.save_current_run()
 		show_screen("region_map")
 		return
 	var incident: String = Locations.transit_event(run, id)
 	if not incident.is_empty():
 		run.travel["interruption"] = incident
+		run.travel.route["stage"] = "interrupted"
+		run.travel.route["progress"] = 1.0
 		RunManager.save_current_run()
 		show_screen("travel_stop")
 		return
 	run.travel.erase("destination")
+	run.travel.erase("route")
 	var place: Dictionary = Locations.PLACES[id]
 	if bool(place.get("enter_room", false)) and not run.locations.has(id):
 		var room: MapNodeData = run.get_grid_entrance()
@@ -482,14 +513,17 @@ func _close_map() -> void:
 
 func _open_modal(id: String, params: Dictionary) -> void:
 	if id == "settings" and settings == null:
-		if screen_name == "region_map" and RunManager.run.travel.has("destination"):
-			return
+		if screen_name == "region_map":
+			_travel_return_focus = get_viewport().gui_get_focus_owner()
 		screen.process_mode = Node.PROCESS_MODE_DISABLED
+		if is_instance_valid(map_preview):
+			map_preview.process_mode = Node.PROCESS_MODE_DISABLED
 		settings = _make_ui("screens/settings_modal")
 		var options: Dictionary = params.duplicate()
 		options["in_run"] = $TopBarLayer.visible
 		settings.call("setup", options)
 		$ModalLayer.add_child(settings)
+		settings.visibility_changed.connect(_sync_travel_pause)
 		# 让确认对话框始终在设置（放弃攀登）之上。
 		$ModalLayer.move_child(settings, 0)
 		settings.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -501,5 +535,26 @@ func _close_modal(id: String, _result: Dictionary) -> void:
 		_discard(settings)
 		settings = null
 		RunManager.floor_clock_running = RunManager.is_run_active and $TopBarLayer.visible and screen_name not in ["neow", "departure"]
-		if is_instance_valid(screen) and map_preview == null:
+		if is_instance_valid(map_preview):
+			map_preview.process_mode = Node.PROCESS_MODE_INHERIT
+		elif is_instance_valid(screen):
 			screen.process_mode = Node.PROCESS_MODE_INHERIT
+		_sync_travel_pause()
+
+
+func _sync_travel_pause() -> void:
+	var run: RunState = RunManager.run
+	if screen_name != "region_map" or run == null or not is_instance_valid(screen) or not run.travel.has("destination"):
+		_travel_return_focus = null
+		return
+	for modal: Control in $ModalLayer.get_children():
+		if modal.is_visible_in_tree():
+			var focused: Control = get_viewport().gui_get_focus_owner()
+			if not is_instance_valid(_travel_return_focus) and is_instance_valid(focused) and not $ModalLayer.is_ancestor_of(focused):
+				_travel_return_focus = focused
+			screen.process_mode = Node.PROCESS_MODE_DISABLED
+			return
+	screen.process_mode = Node.PROCESS_MODE_INHERIT
+	if is_instance_valid(_travel_return_focus) and _travel_return_focus.is_visible_in_tree():
+		_travel_return_focus.grab_focus()
+	_travel_return_focus = null

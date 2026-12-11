@@ -249,11 +249,14 @@ func full_run(character: int) -> bool:
 					EventBus.location_travel_requested.emit(destination)
 			"location":
 				var actor: Button = page.find_child("Speak", true, false)
-				if actor != null:
+				if actor != null and actor.is_visible_in_tree():
 					actor.pressed.emit()
 				if run.open_location_id == "f01_inner_gate":
 					check(_press_text(page, "进入内通道"), "advance through the interior gate")
 				else:
+					var next_line: Button = page.find_child("NextDialogue", true, false)
+					if next_line != null:
+						next_line.pressed.emit()
 					check(_press_text(page, "进入遭遇"), "advance from patrol dialogue")
 			"combat":
 				var fight: CombatController = main.get("controller")

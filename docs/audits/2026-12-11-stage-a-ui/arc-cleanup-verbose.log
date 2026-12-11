@@ -1,0 +1,438 @@
+Godot Engine v4.8.stable.steam.6b1d9928d - https://godotengine.org
+TextServer: Added interface "Dummy" (dummy)
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)" (advanced)
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)" (advanced).
+TextureStreaming settings: enabled=0, budget_mb=512, min_lod=0, max_lod=3
+CORE API HASH: 1042805133
+EDITOR API HASH: 4070343878
+Loading resource: res://tests/run_tests.gd remapped: res://tests/run_tests.gd
+Completed load for: 'res://tests/run_tests.gd' remapped 'res://tests/run_tests.gd' at thread -1
+SceneTreeFTI: traversal method DEFAULT
+Loading resource: res://scripts/core/event_bus.gd remapped: res://scripts/core/event_bus.gd
+Completed load for: 'res://scripts/core/event_bus.gd' remapped 'res://scripts/core/event_bus.gd' at thread -1
+Loading resource: res://scripts/core/game_settings.gd remapped: res://scripts/core/game_settings.gd
+Completed load for: 'res://scripts/core/game_settings.gd' remapped 'res://scripts/core/game_settings.gd' at thread -1
+Loading resource: res://scripts/core/save_manager.gd remapped: res://scripts/core/save_manager.gd
+Completed load for: 'res://scripts/core/save_manager.gd' remapped 'res://scripts/core/save_manager.gd' at thread -1
+Loading resource: res://scripts/core/run_manager.gd remapped: res://scripts/core/run_manager.gd
+Completed load for: 'res://scripts/core/run_manager.gd' remapped 'res://scripts/core/run_manager.gd' at thread -1
+Loading resource: res://scripts/audio/sfx_manager.gd remapped: res://scripts/audio/sfx_manager.gd
+Completed load for: 'res://scripts/audio/sfx_manager.gd' remapped 'res://scripts/audio/sfx_manager.gd' at thread -1
+Loading resource: res://scripts/audio/bgm_manager.gd remapped: res://scripts/audio/bgm_manager.gd
+Completed load for: 'res://scripts/audio/bgm_manager.gd' remapped 'res://scripts/audio/bgm_manager.gd' at thread -1
+Loaded system CA certificates
+Loading resource: res://scripts/data/powers_data.gd remapped: res://scripts/data/powers_data.gd
+Completed load for: 'res://scripts/data/powers_data.gd' remapped 'res://scripts/data/powers_data.gd' at thread -1
+Loading resource: res://scripts/data/cards_ironclad.gd remapped: res://scripts/data/cards_ironclad.gd
+Completed load for: 'res://scripts/data/cards_ironclad.gd' remapped 'res://scripts/data/cards_ironclad.gd' at thread -1
+Loading resource: res://scripts/data/cards_silent.gd remapped: res://scripts/data/cards_silent.gd
+Completed load for: 'res://scripts/data/cards_silent.gd' remapped 'res://scripts/data/cards_silent.gd' at thread -1
+Loading resource: res://scripts/data/cards_defect.gd remapped: res://scripts/data/cards_defect.gd
+Completed load for: 'res://scripts/data/cards_defect.gd' remapped 'res://scripts/data/cards_defect.gd' at thread -1
+Loading resource: res://scripts/data/cards_watcher.gd remapped: res://scripts/data/cards_watcher.gd
+Completed load for: 'res://scripts/data/cards_watcher.gd' remapped 'res://scripts/data/cards_watcher.gd' at thread -1
+Loading resource: res://scripts/data/chassis_s01_cards.gd remapped: res://scripts/data/chassis_s01_cards.gd
+Completed load for: 'res://scripts/data/chassis_s01_cards.gd' remapped 'res://scripts/data/chassis_s01_cards.gd' at thread -1
+Loading resource: res://scripts/data/runner_02_cards.gd remapped: res://scripts/data/runner_02_cards.gd
+Completed load for: 'res://scripts/data/runner_02_cards.gd' remapped 'res://scripts/data/runner_02_cards.gd' at thread -1
+Loading resource: res://scripts/data/runner_03_cards.gd remapped: res://scripts/data/runner_03_cards.gd
+Completed load for: 'res://scripts/data/runner_03_cards.gd' remapped 'res://scripts/data/runner_03_cards.gd' at thread -1
+Loading resource: res://scripts/data/chassis_m21_cards.gd remapped: res://scripts/data/chassis_m21_cards.gd
+Completed load for: 'res://scripts/data/chassis_m21_cards.gd' remapped 'res://scripts/data/chassis_m21_cards.gd' at thread -1
+Loading resource: res://scripts/data/chassis_s07_cards.gd remapped: res://scripts/data/chassis_s07_cards.gd
+Completed load for: 'res://scripts/data/chassis_s07_cards.gd' remapped 'res://scripts/data/chassis_s07_cards.gd' at thread -1
+Loading resource: res://scripts/data/cards_colorless.gd remapped: res://scripts/data/cards_colorless.gd
+Completed load for: 'res://scripts/data/cards_colorless.gd' remapped 'res://scripts/data/cards_colorless.gd' at thread -1
+Loading resource: res://scripts/data/cards_curse_status.gd remapped: res://scripts/data/cards_curse_status.gd
+Completed load for: 'res://scripts/data/cards_curse_status.gd' remapped 'res://scripts/data/cards_curse_status.gd' at thread -1
+Loading resource: res://scripts/data/element_cards.gd remapped: res://scripts/data/element_cards.gd
+Completed load for: 'res://scripts/data/element_cards.gd' remapped 'res://scripts/data/element_cards.gd' at thread -1
+Loading resource: res://scripts/data/relics_starter_common.gd remapped: res://scripts/data/relics_starter_common.gd
+Completed load for: 'res://scripts/data/relics_starter_common.gd' remapped 'res://scripts/data/relics_starter_common.gd' at thread -1
+Loading resource: res://scripts/data/relics_uncommon_rare.gd remapped: res://scripts/data/relics_uncommon_rare.gd
+Completed load for: 'res://scripts/data/relics_uncommon_rare.gd' remapped 'res://scripts/data/relics_uncommon_rare.gd' at thread -1
+Loading resource: res://scripts/data/relics_boss_shop.gd remapped: res://scripts/data/relics_boss_shop.gd
+Completed load for: 'res://scripts/data/relics_boss_shop.gd' remapped 'res://scripts/data/relics_boss_shop.gd' at thread -1
+Loading resource: res://scripts/data/potions_data.gd remapped: res://scripts/data/potions_data.gd
+Completed load for: 'res://scripts/data/potions_data.gd' remapped 'res://scripts/data/potions_data.gd' at thread -1
+Loading resource: res://scripts/data/enemies_act1.gd remapped: res://scripts/data/enemies_act1.gd
+Completed load for: 'res://scripts/data/enemies_act1.gd' remapped 'res://scripts/data/enemies_act1.gd' at thread -1
+Loading resource: res://scripts/data/enemies_act2.gd remapped: res://scripts/data/enemies_act2.gd
+Completed load for: 'res://scripts/data/enemies_act2.gd' remapped 'res://scripts/data/enemies_act2.gd' at thread -1
+Loading resource: res://scripts/data/enemies_act3.gd remapped: res://scripts/data/enemies_act3.gd
+Completed load for: 'res://scripts/data/enemies_act3.gd' remapped 'res://scripts/data/enemies_act3.gd' at thread -1
+Loading resource: res://scripts/data/enemies_act4.gd remapped: res://scripts/data/enemies_act4.gd
+Completed load for: 'res://scripts/data/enemies_act4.gd' remapped 'res://scripts/data/enemies_act4.gd' at thread -1
+Loading resource: res://scripts/data/encounters_data.gd remapped: res://scripts/data/encounters_data.gd
+Completed load for: 'res://scripts/data/encounters_data.gd' remapped 'res://scripts/data/encounters_data.gd' at thread -1
+Loading resource: res://scripts/data/tower_encounters_f01_f04.gd remapped: res://scripts/data/tower_encounters_f01_f04.gd
+Completed load for: 'res://scripts/data/tower_encounters_f01_f04.gd' remapped 'res://scripts/data/tower_encounters_f01_f04.gd' at thread -1
+Loading resource: res://scripts/data/tower_encounters_f05_f08.gd remapped: res://scripts/data/tower_encounters_f05_f08.gd
+Completed load for: 'res://scripts/data/tower_encounters_f05_f08.gd' remapped 'res://scripts/data/tower_encounters_f05_f08.gd' at thread -1
+Loading resource: res://scripts/data/tower_encounters_f09_f12.gd remapped: res://scripts/data/tower_encounters_f09_f12.gd
+Completed load for: 'res://scripts/data/tower_encounters_f09_f12.gd' remapped 'res://scripts/data/tower_encounters_f09_f12.gd' at thread -1
+Loading resource: res://scripts/data/events_data.gd remapped: res://scripts/data/events_data.gd
+Completed load for: 'res://scripts/data/events_data.gd' remapped 'res://scripts/data/events_data.gd' at thread -1
+Loading resource: res://scripts/data/slope_believer.gd remapped: res://scripts/data/slope_believer.gd
+Completed load for: 'res://scripts/data/slope_believer.gd' remapped 'res://scripts/data/slope_believer.gd' at thread -1
+Loading resource: res://scripts/data/neow_data.gd remapped: res://scripts/data/neow_data.gd
+Completed load for: 'res://scripts/data/neow_data.gd' remapped 'res://scripts/data/neow_data.gd' at thread -1
+Loading resource: res://scripts/data/tower_locations.gd remapped: res://scripts/data/tower_locations.gd
+Completed load for: 'res://scripts/data/tower_locations.gd' remapped 'res://scripts/data/tower_locations.gd' at thread -1
+=== sljt Headless Test Runner (Godot 4.8-stable (steam)) ===
+Suites: map
+
+--- [map] ---
+Loading resource: res://tests/location_flow_tests.gd remapped: res://tests/location_flow_tests.gd
+Completed load for: 'res://tests/location_flow_tests.gd' remapped 'res://tests/location_flow_tests.gd' at thread -1
+Loading resource: res://scenes/main.tscn remapped: res://scenes/main.tscn
+Loading resource: res://scripts/main.gd remapped: res://scripts/main.gd
+Completed load for: 'res://scripts/main.gd' remapped 'res://scripts/main.gd' at thread -1
+Completed load for: 'res://scenes/main.tscn' remapped 'res://scenes/main.tscn' at thread -1
+Loading resource: res://scripts/ui/common/top_bar.gd remapped: res://scripts/ui/common/top_bar.gd
+Completed load for: 'res://scripts/ui/common/top_bar.gd' remapped 'res://scripts/ui/common/top_bar.gd' at thread -1
+Loading resource: res://scripts/ui/common/card_grid_modal.gd remapped: res://scripts/ui/common/card_grid_modal.gd
+Completed load for: 'res://scripts/ui/common/card_grid_modal.gd' remapped 'res://scripts/ui/common/card_grid_modal.gd' at thread -1
+Loading resource: res://shaders/card_glow.gdshader remapped: res://shaders/card_glow.gdshader
+Completed load for: 'res://shaders/card_glow.gdshader' remapped 'res://shaders/card_glow.gdshader' at thread -1
+Loading resource: res://scripts/ui/common/confirm_dialog.gd remapped: res://scripts/ui/common/confirm_dialog.gd
+Completed load for: 'res://scripts/ui/common/confirm_dialog.gd' remapped 'res://scripts/ui/common/confirm_dialog.gd' at thread -1
+Loading resource: res://scripts/ui/common/tooltip_overlay.gd remapped: res://scripts/ui/common/tooltip_overlay.gd
+Completed load for: 'res://scripts/ui/common/tooltip_overlay.gd' remapped 'res://scripts/ui/common/tooltip_overlay.gd' at thread -1
+Loading resource: res://scripts/ui/screens/title_screen.gd remapped: res://scripts/ui/screens/title_screen.gd
+Completed load for: 'res://scripts/ui/screens/title_screen.gd' remapped 'res://scripts/ui/screens/title_screen.gd' at thread -1
+Loading resource: res://shaders/heart_pulse.gdshader remapped: res://shaders/heart_pulse.gdshader
+Completed load for: 'res://shaders/heart_pulse.gdshader' remapped 'res://shaders/heart_pulse.gdshader' at thread -1
+Loading resource: res://shaders/vignette_fog.gdshader remapped: res://shaders/vignette_fog.gdshader
+Completed load for: 'res://shaders/vignette_fog.gdshader' remapped 'res://shaders/vignette_fog.gdshader' at thread -1
+Loading resource: res://scripts/ui/screens/map_screen.gd remapped: res://scripts/ui/screens/map_screen.gd
+Completed load for: 'res://scripts/ui/screens/map_screen.gd' remapped 'res://scripts/ui/screens/map_screen.gd' at thread -1
+Loading resource: res://scripts/ui/screens/location_screen.gd remapped: res://scripts/ui/screens/location_screen.gd
+Loading resource: res://assets/backgrounds/battle/lower/diesel_pump_station/battle_plate.png remapped: res://assets/backgrounds/battle/lower/diesel_pump_station/battle_plate.png
+Loading resource: res://.godot/imported/battle_plate.png-3d4731ee615f7085f0844eca5f1db8e5.ctex remapped: res://.godot/imported/battle_plate.png-3d4731ee615f7085f0844eca5f1db8e5.ctex
+Completed load for: 'res://assets/backgrounds/battle/lower/diesel_pump_station/battle_plate.png' remapped 'res://assets/backgrounds/battle/lower/diesel_pump_station/battle_plate.png' at thread -1
+Loading resource: res://assets/characters/enemies/normal/pump_sentinel/idle.png remapped: res://assets/characters/enemies/normal/pump_sentinel/idle.png
+Loading resource: res://.godot/imported/idle.png-89d1f017ba53d2e9e544c0ed31a2f756.ctex remapped: res://.godot/imported/idle.png-89d1f017ba53d2e9e544c0ed31a2f756.ctex
+Completed load for: 'res://assets/characters/enemies/normal/pump_sentinel/idle.png' remapped 'res://assets/characters/enemies/normal/pump_sentinel/idle.png' at thread -1
+Loading resource: res://assets/characters/locations/f01_shift_crew.png remapped: res://assets/characters/locations/f01_shift_crew.png
+Loading resource: res://.godot/imported/f01_shift_crew.png-36d1c5ce0c5d6079e6efe16eeefcf3a6.ctex remapped: res://.godot/imported/f01_shift_crew.png-36d1c5ce0c5d6079e6efe16eeefcf3a6.ctex
+Completed load for: 'res://assets/characters/locations/f01_shift_crew.png' remapped 'res://assets/characters/locations/f01_shift_crew.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/idle_1.png remapped: res://assets/characters/heroes/s_01/idle_1.png
+Loading resource: res://.godot/imported/idle_1.png-708474e7a6a779fe6820c8c10b1c563f.ctex remapped: res://.godot/imported/idle_1.png-708474e7a6a779fe6820c8c10b1c563f.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/idle_1.png' remapped 'res://assets/characters/heroes/s_01/idle_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/m_21/idle_1.png remapped: res://assets/characters/heroes/m_21/idle_1.png
+Loading resource: res://.godot/imported/idle_1.png-3a3acc09e9ef8868c665d3d9ff8beffd.ctex remapped: res://.godot/imported/idle_1.png-3a3acc09e9ef8868c665d3d9ff8beffd.ctex
+Completed load for: 'res://assets/characters/heroes/m_21/idle_1.png' remapped 'res://assets/characters/heroes/m_21/idle_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_07/idle_1.png remapped: res://assets/characters/heroes/s_07/idle_1.png
+Loading resource: res://.godot/imported/idle_1.png-7acf516753e2fc4f66549a891d0dd736.ctex remapped: res://.godot/imported/idle_1.png-7acf516753e2fc4f66549a891d0dd736.ctex
+Completed load for: 'res://assets/characters/heroes/s_07/idle_1.png' remapped 'res://assets/characters/heroes/s_07/idle_1.png' at thread -1
+Completed load for: 'res://scripts/ui/screens/location_screen.gd' remapped 'res://scripts/ui/screens/location_screen.gd' at thread -1
+  [PASS] location_flow_tests/persistent_locations
+Loading resource: res://scenes/main.tscn remapped: res://scenes/main.tscn
+Completed load for: 'res://scenes/main.tscn' remapped 'res://scenes/main.tscn' at thread -1
+Loading resource: res://shaders/card_glow.gdshader remapped: res://shaders/card_glow.gdshader
+Completed load for: 'res://shaders/card_glow.gdshader' remapped 'res://shaders/card_glow.gdshader' at thread -1
+Loading resource: res://scripts/ui/screens/neow_screen.gd remapped: res://scripts/ui/screens/neow_screen.gd
+Completed load for: 'res://scripts/ui/screens/neow_screen.gd' remapped 'res://scripts/ui/screens/neow_screen.gd' at thread -1
+Loading resource: res://scripts/ui/screens/region_map_screen.gd remapped: res://scripts/ui/screens/region_map_screen.gd
+Loading resource: res://assets/backgrounds/travel/f01_pumpworks.png remapped: res://assets/backgrounds/travel/f01_pumpworks.png
+Loading resource: res://.godot/imported/f01_pumpworks.png-8fa91db06e69091f1abd9fc4b040d9ca.ctex remapped: res://.godot/imported/f01_pumpworks.png-8fa91db06e69091f1abd9fc4b040d9ca.ctex
+Completed load for: 'res://assets/backgrounds/travel/f01_pumpworks.png' remapped 'res://assets/backgrounds/travel/f01_pumpworks.png' at thread -1
+Completed load for: 'res://scripts/ui/screens/region_map_screen.gd' remapped 'res://scripts/ui/screens/region_map_screen.gd' at thread -1
+Loading resource: res://shaders/heart_pulse.gdshader remapped: res://shaders/heart_pulse.gdshader
+Completed load for: 'res://shaders/heart_pulse.gdshader' remapped 'res://shaders/heart_pulse.gdshader' at thread -1
+Loading resource: res://shaders/vignette_fog.gdshader remapped: res://shaders/vignette_fog.gdshader
+Completed load for: 'res://shaders/vignette_fog.gdshader' remapped 'res://shaders/vignette_fog.gdshader' at thread -1
+Loading resource: res://scripts/ui/screens/travel_stop_screen.gd remapped: res://scripts/ui/screens/travel_stop_screen.gd
+Completed load for: 'res://scripts/ui/screens/travel_stop_screen.gd' remapped 'res://scripts/ui/screens/travel_stop_screen.gd' at thread -1
+Loading resource: res://shaders/heart_pulse.gdshader remapped: res://shaders/heart_pulse.gdshader
+Completed load for: 'res://shaders/heart_pulse.gdshader' remapped 'res://shaders/heart_pulse.gdshader' at thread -1
+Loading resource: res://shaders/vignette_fog.gdshader remapped: res://shaders/vignette_fog.gdshader
+Completed load for: 'res://shaders/vignette_fog.gdshader' remapped 'res://shaders/vignette_fog.gdshader' at thread -1
+Loading resource: res://shaders/heart_pulse.gdshader remapped: res://shaders/heart_pulse.gdshader
+Completed load for: 'res://shaders/heart_pulse.gdshader' remapped 'res://shaders/heart_pulse.gdshader' at thread -1
+Loading resource: res://shaders/vignette_fog.gdshader remapped: res://shaders/vignette_fog.gdshader
+Completed load for: 'res://shaders/vignette_fog.gdshader' remapped 'res://shaders/vignette_fog.gdshader' at thread -1
+Loading resource: res://shaders/heart_pulse.gdshader remapped: res://shaders/heart_pulse.gdshader
+Completed load for: 'res://shaders/heart_pulse.gdshader' remapped 'res://shaders/heart_pulse.gdshader' at thread -1
+Loading resource: res://shaders/vignette_fog.gdshader remapped: res://shaders/vignette_fog.gdshader
+Completed load for: 'res://shaders/vignette_fog.gdshader' remapped 'res://shaders/vignette_fog.gdshader' at thread -1
+Loading resource: res://scripts/ui/combat/combat_screen.gd remapped: res://scripts/ui/combat/combat_screen.gd
+Loading resource: res://shaders/battle_stage.gdshader remapped: res://shaders/battle_stage.gdshader
+Completed load for: 'res://shaders/battle_stage.gdshader' remapped 'res://shaders/battle_stage.gdshader' at thread -1
+Loading resource: res://shaders/battle_impact_frame.gdshader remapped: res://shaders/battle_impact_frame.gdshader
+Completed load for: 'res://shaders/battle_impact_frame.gdshader' remapped 'res://shaders/battle_impact_frame.gdshader' at thread -1
+Loading resource: res://shaders/battle_actor_flash.gdshader remapped: res://shaders/battle_actor_flash.gdshader
+Completed load for: 'res://shaders/battle_actor_flash.gdshader' remapped 'res://shaders/battle_actor_flash.gdshader' at thread -1
+Completed load for: 'res://scripts/ui/combat/combat_screen.gd' remapped 'res://scripts/ui/combat/combat_screen.gd' at thread -1
+Loading resource: res://assets/backgrounds/battle/lower/diesel_pump/stage.svg remapped: res://assets/backgrounds/battle/lower/diesel_pump/stage.svg
+Loading resource: res://.godot/imported/stage.svg-7f82ec1e5d9da4ee140513d50971489f.ctex remapped: res://.godot/imported/stage.svg-7f82ec1e5d9da4ee140513d50971489f.ctex
+Completed load for: 'res://assets/backgrounds/battle/lower/diesel_pump/stage.svg' remapped 'res://assets/backgrounds/battle/lower/diesel_pump/stage.svg' at thread -1
+Loading resource: res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg remapped: res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg
+Loading resource: res://.godot/imported/floor_stencil.svg-8a5a40f540e1b7b7ecde610d02a83336.ctex remapped: res://.godot/imported/floor_stencil.svg-8a5a40f540e1b7b7ecde610d02a83336.ctex
+Completed load for: 'res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg' remapped 'res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_light_1.png remapped: res://assets/characters/heroes/s_01/attack_light_1.png
+Loading resource: res://.godot/imported/attack_light_1.png-bb5ad287ca4488e8daa035c2e6440ea5.ctex remapped: res://.godot/imported/attack_light_1.png-bb5ad287ca4488e8daa035c2e6440ea5.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_light_1.png' remapped 'res://assets/characters/heroes/s_01/attack_light_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_light_2.png remapped: res://assets/characters/heroes/s_01/attack_light_2.png
+Loading resource: res://.godot/imported/attack_light_2.png-ab1ccb755db71aef116878132c3edefa.ctex remapped: res://.godot/imported/attack_light_2.png-ab1ccb755db71aef116878132c3edefa.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_light_2.png' remapped 'res://assets/characters/heroes/s_01/attack_light_2.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_heavy_1.png remapped: res://assets/characters/heroes/s_01/attack_heavy_1.png
+Loading resource: res://.godot/imported/attack_heavy_1.png-7ec2bd862aec64b15e515a2d11fafba5.ctex remapped: res://.godot/imported/attack_heavy_1.png-7ec2bd862aec64b15e515a2d11fafba5.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_heavy_1.png' remapped 'res://assets/characters/heroes/s_01/attack_heavy_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_heavy_2.png remapped: res://assets/characters/heroes/s_01/attack_heavy_2.png
+Loading resource: res://.godot/imported/attack_heavy_2.png-4a6097e8d855c70c534beefd63888534.ctex remapped: res://.godot/imported/attack_heavy_2.png-4a6097e8d855c70c534beefd63888534.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_heavy_2.png' remapped 'res://assets/characters/heroes/s_01/attack_heavy_2.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/skill_1.png remapped: res://assets/characters/heroes/s_01/skill_1.png
+Loading resource: res://.godot/imported/skill_1.png-01c79fb770d991d99323059da3e7b778.ctex remapped: res://.godot/imported/skill_1.png-01c79fb770d991d99323059da3e7b778.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/skill_1.png' remapped 'res://assets/characters/heroes/s_01/skill_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/skill_2.png remapped: res://assets/characters/heroes/s_01/skill_2.png
+Loading resource: res://.godot/imported/skill_2.png-7cd347b9a6a873a18cde3d5761431073.ctex remapped: res://.godot/imported/skill_2.png-7cd347b9a6a873a18cde3d5761431073.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/skill_2.png' remapped 'res://assets/characters/heroes/s_01/skill_2.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/hurt_1.png remapped: res://assets/characters/heroes/s_01/hurt_1.png
+Loading resource: res://.godot/imported/hurt_1.png-2dbdd539aeded1b12d40f5c66c248009.ctex remapped: res://.godot/imported/hurt_1.png-2dbdd539aeded1b12d40f5c66c248009.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/hurt_1.png' remapped 'res://assets/characters/heroes/s_01/hurt_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/hurt_2.png remapped: res://assets/characters/heroes/s_01/hurt_2.png
+Loading resource: res://.godot/imported/hurt_2.png-55e2c055c6b47470c0314fba07fb3baa.ctex remapped: res://.godot/imported/hurt_2.png-55e2c055c6b47470c0314fba07fb3baa.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/hurt_2.png' remapped 'res://assets/characters/heroes/s_01/hurt_2.png' at thread -1
+Loading resource: res://assets/characters/enemies/normal/pump_sentinel/attack.png remapped: res://assets/characters/enemies/normal/pump_sentinel/attack.png
+Loading resource: res://.godot/imported/attack.png-efd1384bcf027ec507bc7aab83f72d41.ctex remapped: res://.godot/imported/attack.png-efd1384bcf027ec507bc7aab83f72d41.ctex
+Completed load for: 'res://assets/characters/enemies/normal/pump_sentinel/attack.png' remapped 'res://assets/characters/enemies/normal/pump_sentinel/attack.png' at thread -1
+Loading resource: res://assets/characters/enemies/normal/pump_sentinel/hurt.png remapped: res://assets/characters/enemies/normal/pump_sentinel/hurt.png
+Loading resource: res://.godot/imported/hurt.png-54bbae4c34952e43b90f33ca2013bb10.ctex remapped: res://.godot/imported/hurt.png-54bbae4c34952e43b90f33ca2013bb10.ctex
+Completed load for: 'res://assets/characters/enemies/normal/pump_sentinel/hurt.png' remapped 'res://assets/characters/enemies/normal/pump_sentinel/hurt.png' at thread -1
+Loading resource: res://assets/cards/illustrations/s_01/runner_daily.png remapped: res://assets/cards/illustrations/s_01/runner_daily.png
+Loading resource: res://.godot/imported/runner_daily.png-7a3ed35e8ebc209ebb7a887f2ea172a8.ctex remapped: res://.godot/imported/runner_daily.png-7a3ed35e8ebc209ebb7a887f2ea172a8.ctex
+Completed load for: 'res://assets/cards/illustrations/s_01/runner_daily.png' remapped 'res://assets/cards/illustrations/s_01/runner_daily.png' at thread -1
+Loading resource: res://assets/cards/illustrations/s_01/runner_new_actions_01.png remapped: res://assets/cards/illustrations/s_01/runner_new_actions_01.png
+Loading resource: res://.godot/imported/runner_new_actions_01.png-42de55808e1e9a764a9cf95a571aa338.ctex remapped: res://.godot/imported/runner_new_actions_01.png-42de55808e1e9a764a9cf95a571aa338.ctex
+Completed load for: 'res://assets/cards/illustrations/s_01/runner_new_actions_01.png' remapped 'res://assets/cards/illustrations/s_01/runner_new_actions_01.png' at thread -1
+Loading resource: res://scripts/ui/combat/reward_overlay.gd remapped: res://scripts/ui/combat/reward_overlay.gd
+Completed load for: 'res://scripts/ui/combat/reward_overlay.gd' remapped 'res://scripts/ui/combat/reward_overlay.gd' at thread -1
+Loading resource: res://shaders/heart_pulse.gdshader remapped: res://shaders/heart_pulse.gdshader
+Completed load for: 'res://shaders/heart_pulse.gdshader' remapped 'res://shaders/heart_pulse.gdshader' at thread -1
+Loading resource: res://shaders/vignette_fog.gdshader remapped: res://shaders/vignette_fog.gdshader
+Completed load for: 'res://shaders/vignette_fog.gdshader' remapped 'res://shaders/vignette_fog.gdshader' at thread -1
+Loading resource: res://shaders/heart_pulse.gdshader remapped: res://shaders/heart_pulse.gdshader
+Completed load for: 'res://shaders/heart_pulse.gdshader' remapped 'res://shaders/heart_pulse.gdshader' at thread -1
+Loading resource: res://shaders/vignette_fog.gdshader remapped: res://shaders/vignette_fog.gdshader
+Completed load for: 'res://shaders/vignette_fog.gdshader' remapped 'res://shaders/vignette_fog.gdshader' at thread -1
+  [PASS] location_flow_tests/regional_travel
+Loading resource: res://scenes/main.tscn remapped: res://scenes/main.tscn
+Completed load for: 'res://scenes/main.tscn' remapped 'res://scenes/main.tscn' at thread -1
+Loading resource: res://shaders/card_glow.gdshader remapped: res://shaders/card_glow.gdshader
+Completed load for: 'res://shaders/card_glow.gdshader' remapped 'res://shaders/card_glow.gdshader' at thread -1
+Loading resource: res://shaders/heart_pulse.gdshader remapped: res://shaders/heart_pulse.gdshader
+Completed load for: 'res://shaders/heart_pulse.gdshader' remapped 'res://shaders/heart_pulse.gdshader' at thread -1
+Loading resource: res://shaders/vignette_fog.gdshader remapped: res://shaders/vignette_fog.gdshader
+Completed load for: 'res://shaders/vignette_fog.gdshader' remapped 'res://shaders/vignette_fog.gdshader' at thread -1
+  [PASS] location_flow_tests/legacy_regional_snapshots
+  [PASS] location_flow_tests/travel_speed_profile
+  [PASS] location_flow_tests/san_identity
+Loading resource: res://tests/tower_grid_tests.gd remapped: res://tests/tower_grid_tests.gd
+Completed load for: 'res://tests/tower_grid_tests.gd' remapped 'res://tests/tower_grid_tests.gd' at thread -1
+    tower route audit (576 layouts, boss included): shortest 11, P10 14, median 16, P90 18, longest 21, mean 16.05
+  [PASS] tower_grid_tests/floor_routes
+Loading resource: res://tests/grid_event_tests.gd remapped: res://tests/grid_event_tests.gd
+Completed load for: 'res://tests/grid_event_tests.gd' remapped 'res://tests/grid_event_tests.gd' at thread -1
+Loading resource: res://scenes/main.tscn remapped: res://scenes/main.tscn
+Completed load for: 'res://scenes/main.tscn' remapped 'res://scenes/main.tscn' at thread -1
+Loading resource: res://shaders/card_glow.gdshader remapped: res://shaders/card_glow.gdshader
+Completed load for: 'res://shaders/card_glow.gdshader' remapped 'res://shaders/card_glow.gdshader' at thread -1
+Loading resource: res://shaders/heart_pulse.gdshader remapped: res://shaders/heart_pulse.gdshader
+Completed load for: 'res://shaders/heart_pulse.gdshader' remapped 'res://shaders/heart_pulse.gdshader' at thread -1
+Loading resource: res://shaders/vignette_fog.gdshader remapped: res://shaders/vignette_fog.gdshader
+Completed load for: 'res://shaders/vignette_fog.gdshader' remapped 'res://shaders/vignette_fog.gdshader' at thread -1
+Loading resource: res://scripts/ui/screens/shop_screen.gd remapped: res://scripts/ui/screens/shop_screen.gd
+Completed load for: 'res://scripts/ui/screens/shop_screen.gd' remapped 'res://scripts/ui/screens/shop_screen.gd' at thread -1
+Loading resource: res://scripts/ui/screens/grid_event_screen.gd remapped: res://scripts/ui/screens/grid_event_screen.gd
+Completed load for: 'res://scripts/ui/screens/grid_event_screen.gd' remapped 'res://scripts/ui/screens/grid_event_screen.gd' at thread -1
+Loading resource: res://assets/backgrounds/battle/lower/diesel_pump/stage.svg remapped: res://assets/backgrounds/battle/lower/diesel_pump/stage.svg
+Loading resource: res://.godot/imported/stage.svg-7f82ec1e5d9da4ee140513d50971489f.ctex remapped: res://.godot/imported/stage.svg-7f82ec1e5d9da4ee140513d50971489f.ctex
+Completed load for: 'res://assets/backgrounds/battle/lower/diesel_pump/stage.svg' remapped 'res://assets/backgrounds/battle/lower/diesel_pump/stage.svg' at thread -1
+Loading resource: res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg remapped: res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg
+Loading resource: res://.godot/imported/floor_stencil.svg-8a5a40f540e1b7b7ecde610d02a83336.ctex remapped: res://.godot/imported/floor_stencil.svg-8a5a40f540e1b7b7ecde610d02a83336.ctex
+Completed load for: 'res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg' remapped 'res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_light_1.png remapped: res://assets/characters/heroes/s_01/attack_light_1.png
+Loading resource: res://.godot/imported/attack_light_1.png-bb5ad287ca4488e8daa035c2e6440ea5.ctex remapped: res://.godot/imported/attack_light_1.png-bb5ad287ca4488e8daa035c2e6440ea5.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_light_1.png' remapped 'res://assets/characters/heroes/s_01/attack_light_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_light_2.png remapped: res://assets/characters/heroes/s_01/attack_light_2.png
+Loading resource: res://.godot/imported/attack_light_2.png-ab1ccb755db71aef116878132c3edefa.ctex remapped: res://.godot/imported/attack_light_2.png-ab1ccb755db71aef116878132c3edefa.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_light_2.png' remapped 'res://assets/characters/heroes/s_01/attack_light_2.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_heavy_1.png remapped: res://assets/characters/heroes/s_01/attack_heavy_1.png
+Loading resource: res://.godot/imported/attack_heavy_1.png-7ec2bd862aec64b15e515a2d11fafba5.ctex remapped: res://.godot/imported/attack_heavy_1.png-7ec2bd862aec64b15e515a2d11fafba5.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_heavy_1.png' remapped 'res://assets/characters/heroes/s_01/attack_heavy_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_heavy_2.png remapped: res://assets/characters/heroes/s_01/attack_heavy_2.png
+Loading resource: res://.godot/imported/attack_heavy_2.png-4a6097e8d855c70c534beefd63888534.ctex remapped: res://.godot/imported/attack_heavy_2.png-4a6097e8d855c70c534beefd63888534.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_heavy_2.png' remapped 'res://assets/characters/heroes/s_01/attack_heavy_2.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/skill_1.png remapped: res://assets/characters/heroes/s_01/skill_1.png
+Loading resource: res://.godot/imported/skill_1.png-01c79fb770d991d99323059da3e7b778.ctex remapped: res://.godot/imported/skill_1.png-01c79fb770d991d99323059da3e7b778.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/skill_1.png' remapped 'res://assets/characters/heroes/s_01/skill_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/skill_2.png remapped: res://assets/characters/heroes/s_01/skill_2.png
+Loading resource: res://.godot/imported/skill_2.png-7cd347b9a6a873a18cde3d5761431073.ctex remapped: res://.godot/imported/skill_2.png-7cd347b9a6a873a18cde3d5761431073.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/skill_2.png' remapped 'res://assets/characters/heroes/s_01/skill_2.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/hurt_1.png remapped: res://assets/characters/heroes/s_01/hurt_1.png
+Loading resource: res://.godot/imported/hurt_1.png-2dbdd539aeded1b12d40f5c66c248009.ctex remapped: res://.godot/imported/hurt_1.png-2dbdd539aeded1b12d40f5c66c248009.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/hurt_1.png' remapped 'res://assets/characters/heroes/s_01/hurt_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/hurt_2.png remapped: res://assets/characters/heroes/s_01/hurt_2.png
+Loading resource: res://.godot/imported/hurt_2.png-55e2c055c6b47470c0314fba07fb3baa.ctex remapped: res://.godot/imported/hurt_2.png-55e2c055c6b47470c0314fba07fb3baa.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/hurt_2.png' remapped 'res://assets/characters/heroes/s_01/hurt_2.png' at thread -1
+Loading resource: res://assets/characters/enemies/normal/pump_sentinel/attack.png remapped: res://assets/characters/enemies/normal/pump_sentinel/attack.png
+Loading resource: res://.godot/imported/attack.png-efd1384bcf027ec507bc7aab83f72d41.ctex remapped: res://.godot/imported/attack.png-efd1384bcf027ec507bc7aab83f72d41.ctex
+Completed load for: 'res://assets/characters/enemies/normal/pump_sentinel/attack.png' remapped 'res://assets/characters/enemies/normal/pump_sentinel/attack.png' at thread -1
+Loading resource: res://assets/characters/enemies/normal/pump_sentinel/hurt.png remapped: res://assets/characters/enemies/normal/pump_sentinel/hurt.png
+Loading resource: res://.godot/imported/hurt.png-54bbae4c34952e43b90f33ca2013bb10.ctex remapped: res://.godot/imported/hurt.png-54bbae4c34952e43b90f33ca2013bb10.ctex
+Completed load for: 'res://assets/characters/enemies/normal/pump_sentinel/hurt.png' remapped 'res://assets/characters/enemies/normal/pump_sentinel/hurt.png' at thread -1
+  [PASS] grid_event_tests/event_mechanics
+Loading resource: res://scenes/main.tscn remapped: res://scenes/main.tscn
+Completed load for: 'res://scenes/main.tscn' remapped 'res://scenes/main.tscn' at thread -1
+Loading resource: res://assets/backgrounds/battle/lower/diesel_pump/stage.svg remapped: res://assets/backgrounds/battle/lower/diesel_pump/stage.svg
+Loading resource: res://.godot/imported/stage.svg-7f82ec1e5d9da4ee140513d50971489f.ctex remapped: res://.godot/imported/stage.svg-7f82ec1e5d9da4ee140513d50971489f.ctex
+Completed load for: 'res://assets/backgrounds/battle/lower/diesel_pump/stage.svg' remapped 'res://assets/backgrounds/battle/lower/diesel_pump/stage.svg' at thread -1
+Loading resource: res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg remapped: res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg
+Loading resource: res://.godot/imported/floor_stencil.svg-8a5a40f540e1b7b7ecde610d02a83336.ctex remapped: res://.godot/imported/floor_stencil.svg-8a5a40f540e1b7b7ecde610d02a83336.ctex
+Completed load for: 'res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg' remapped 'res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_light_1.png remapped: res://assets/characters/heroes/s_01/attack_light_1.png
+Loading resource: res://.godot/imported/attack_light_1.png-bb5ad287ca4488e8daa035c2e6440ea5.ctex remapped: res://.godot/imported/attack_light_1.png-bb5ad287ca4488e8daa035c2e6440ea5.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_light_1.png' remapped 'res://assets/characters/heroes/s_01/attack_light_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_light_2.png remapped: res://assets/characters/heroes/s_01/attack_light_2.png
+Loading resource: res://.godot/imported/attack_light_2.png-ab1ccb755db71aef116878132c3edefa.ctex remapped: res://.godot/imported/attack_light_2.png-ab1ccb755db71aef116878132c3edefa.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_light_2.png' remapped 'res://assets/characters/heroes/s_01/attack_light_2.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_heavy_1.png remapped: res://assets/characters/heroes/s_01/attack_heavy_1.png
+Loading resource: res://.godot/imported/attack_heavy_1.png-7ec2bd862aec64b15e515a2d11fafba5.ctex remapped: res://.godot/imported/attack_heavy_1.png-7ec2bd862aec64b15e515a2d11fafba5.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_heavy_1.png' remapped 'res://assets/characters/heroes/s_01/attack_heavy_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_heavy_2.png remapped: res://assets/characters/heroes/s_01/attack_heavy_2.png
+Loading resource: res://.godot/imported/attack_heavy_2.png-4a6097e8d855c70c534beefd63888534.ctex remapped: res://.godot/imported/attack_heavy_2.png-4a6097e8d855c70c534beefd63888534.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_heavy_2.png' remapped 'res://assets/characters/heroes/s_01/attack_heavy_2.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/skill_1.png remapped: res://assets/characters/heroes/s_01/skill_1.png
+Loading resource: res://.godot/imported/skill_1.png-01c79fb770d991d99323059da3e7b778.ctex remapped: res://.godot/imported/skill_1.png-01c79fb770d991d99323059da3e7b778.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/skill_1.png' remapped 'res://assets/characters/heroes/s_01/skill_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/skill_2.png remapped: res://assets/characters/heroes/s_01/skill_2.png
+Loading resource: res://.godot/imported/skill_2.png-7cd347b9a6a873a18cde3d5761431073.ctex remapped: res://.godot/imported/skill_2.png-7cd347b9a6a873a18cde3d5761431073.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/skill_2.png' remapped 'res://assets/characters/heroes/s_01/skill_2.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/hurt_1.png remapped: res://assets/characters/heroes/s_01/hurt_1.png
+Loading resource: res://.godot/imported/hurt_1.png-2dbdd539aeded1b12d40f5c66c248009.ctex remapped: res://.godot/imported/hurt_1.png-2dbdd539aeded1b12d40f5c66c248009.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/hurt_1.png' remapped 'res://assets/characters/heroes/s_01/hurt_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/hurt_2.png remapped: res://assets/characters/heroes/s_01/hurt_2.png
+Loading resource: res://.godot/imported/hurt_2.png-55e2c055c6b47470c0314fba07fb3baa.ctex remapped: res://.godot/imported/hurt_2.png-55e2c055c6b47470c0314fba07fb3baa.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/hurt_2.png' remapped 'res://assets/characters/heroes/s_01/hurt_2.png' at thread -1
+Loading resource: res://assets/characters/enemies/normal/pump_sentinel/attack.png remapped: res://assets/characters/enemies/normal/pump_sentinel/attack.png
+Loading resource: res://.godot/imported/attack.png-efd1384bcf027ec507bc7aab83f72d41.ctex remapped: res://.godot/imported/attack.png-efd1384bcf027ec507bc7aab83f72d41.ctex
+Completed load for: 'res://assets/characters/enemies/normal/pump_sentinel/attack.png' remapped 'res://assets/characters/enemies/normal/pump_sentinel/attack.png' at thread -1
+Loading resource: res://assets/characters/enemies/normal/pump_sentinel/hurt.png remapped: res://assets/characters/enemies/normal/pump_sentinel/hurt.png
+Loading resource: res://.godot/imported/hurt.png-54bbae4c34952e43b90f33ca2013bb10.ctex remapped: res://.godot/imported/hurt.png-54bbae4c34952e43b90f33ca2013bb10.ctex
+Completed load for: 'res://assets/characters/enemies/normal/pump_sentinel/hurt.png' remapped 'res://assets/characters/enemies/normal/pump_sentinel/hurt.png' at thread -1
+  [PASS] grid_event_tests/challenge_flow
+Loading resource: res://tests/expedition_tests.gd remapped: res://tests/expedition_tests.gd
+Completed load for: 'res://tests/expedition_tests.gd' remapped 'res://tests/expedition_tests.gd' at thread -1
+Loading resource: res://scenes/main.tscn remapped: res://scenes/main.tscn
+Completed load for: 'res://scenes/main.tscn' remapped 'res://scenes/main.tscn' at thread -1
+Loading resource: res://scripts/ui/screens/boss_reward_screen.gd remapped: res://scripts/ui/screens/boss_reward_screen.gd
+Completed load for: 'res://scripts/ui/screens/boss_reward_screen.gd' remapped 'res://scripts/ui/screens/boss_reward_screen.gd' at thread -1
+Loading resource: res://scripts/ui/screens/departure_screen.gd remapped: res://scripts/ui/screens/departure_screen.gd
+Completed load for: 'res://scripts/ui/screens/departure_screen.gd' remapped 'res://scripts/ui/screens/departure_screen.gd' at thread -1
+Loading resource: res://scripts/ui/screens/summary_screen.gd remapped: res://scripts/ui/screens/summary_screen.gd
+Completed load for: 'res://scripts/ui/screens/summary_screen.gd' remapped 'res://scripts/ui/screens/summary_screen.gd' at thread -1
+Loading resource: res://shaders/heart_pulse.gdshader remapped: res://shaders/heart_pulse.gdshader
+Completed load for: 'res://shaders/heart_pulse.gdshader' remapped 'res://shaders/heart_pulse.gdshader' at thread -1
+Loading resource: res://shaders/vignette_fog.gdshader remapped: res://shaders/vignette_fog.gdshader
+Completed load for: 'res://shaders/vignette_fog.gdshader' remapped 'res://shaders/vignette_fog.gdshader' at thread -1
+  [PASS] expedition_tests/expedition
+Loading resource: res://tests/room_grid_tests.gd remapped: res://tests/room_grid_tests.gd
+Completed load for: 'res://tests/room_grid_tests.gd' remapped 'res://tests/room_grid_tests.gd' at thread -1
+  [PASS] room_grid_tests/grid_topology
+Loading resource: res://scenes/main.tscn remapped: res://scenes/main.tscn
+Completed load for: 'res://scenes/main.tscn' remapped 'res://scenes/main.tscn' at thread -1
+Loading resource: res://shaders/card_glow.gdshader remapped: res://shaders/card_glow.gdshader
+Completed load for: 'res://shaders/card_glow.gdshader' remapped 'res://shaders/card_glow.gdshader' at thread -1
+Loading resource: res://shaders/heart_pulse.gdshader remapped: res://shaders/heart_pulse.gdshader
+Completed load for: 'res://shaders/heart_pulse.gdshader' remapped 'res://shaders/heart_pulse.gdshader' at thread -1
+Loading resource: res://shaders/vignette_fog.gdshader remapped: res://shaders/vignette_fog.gdshader
+Completed load for: 'res://shaders/vignette_fog.gdshader' remapped 'res://shaders/vignette_fog.gdshader' at thread -1
+  [PASS] room_grid_tests/worldview_route
+  [PASS] room_grid_tests/travel_and_save
+  [PASS] room_grid_tests/legacy_route
+Loading resource: res://scenes/main.tscn remapped: res://scenes/main.tscn
+Completed load for: 'res://scenes/main.tscn' remapped 'res://scenes/main.tscn' at thread -1
+Loading resource: res://shaders/card_glow.gdshader remapped: res://shaders/card_glow.gdshader
+Completed load for: 'res://shaders/card_glow.gdshader' remapped 'res://shaders/card_glow.gdshader' at thread -1
+Loading resource: res://assets/backgrounds/battle/lower/diesel_pump/stage.svg remapped: res://assets/backgrounds/battle/lower/diesel_pump/stage.svg
+Loading resource: res://.godot/imported/stage.svg-7f82ec1e5d9da4ee140513d50971489f.ctex remapped: res://.godot/imported/stage.svg-7f82ec1e5d9da4ee140513d50971489f.ctex
+Completed load for: 'res://assets/backgrounds/battle/lower/diesel_pump/stage.svg' remapped 'res://assets/backgrounds/battle/lower/diesel_pump/stage.svg' at thread -1
+Loading resource: res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg remapped: res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg
+Loading resource: res://.godot/imported/floor_stencil.svg-8a5a40f540e1b7b7ecde610d02a83336.ctex remapped: res://.godot/imported/floor_stencil.svg-8a5a40f540e1b7b7ecde610d02a83336.ctex
+Completed load for: 'res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg' remapped 'res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_light_1.png remapped: res://assets/characters/heroes/s_01/attack_light_1.png
+Loading resource: res://.godot/imported/attack_light_1.png-bb5ad287ca4488e8daa035c2e6440ea5.ctex remapped: res://.godot/imported/attack_light_1.png-bb5ad287ca4488e8daa035c2e6440ea5.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_light_1.png' remapped 'res://assets/characters/heroes/s_01/attack_light_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_light_2.png remapped: res://assets/characters/heroes/s_01/attack_light_2.png
+Loading resource: res://.godot/imported/attack_light_2.png-ab1ccb755db71aef116878132c3edefa.ctex remapped: res://.godot/imported/attack_light_2.png-ab1ccb755db71aef116878132c3edefa.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_light_2.png' remapped 'res://assets/characters/heroes/s_01/attack_light_2.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_heavy_1.png remapped: res://assets/characters/heroes/s_01/attack_heavy_1.png
+Loading resource: res://.godot/imported/attack_heavy_1.png-7ec2bd862aec64b15e515a2d11fafba5.ctex remapped: res://.godot/imported/attack_heavy_1.png-7ec2bd862aec64b15e515a2d11fafba5.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_heavy_1.png' remapped 'res://assets/characters/heroes/s_01/attack_heavy_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_heavy_2.png remapped: res://assets/characters/heroes/s_01/attack_heavy_2.png
+Loading resource: res://.godot/imported/attack_heavy_2.png-4a6097e8d855c70c534beefd63888534.ctex remapped: res://.godot/imported/attack_heavy_2.png-4a6097e8d855c70c534beefd63888534.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_heavy_2.png' remapped 'res://assets/characters/heroes/s_01/attack_heavy_2.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/skill_1.png remapped: res://assets/characters/heroes/s_01/skill_1.png
+Loading resource: res://.godot/imported/skill_1.png-01c79fb770d991d99323059da3e7b778.ctex remapped: res://.godot/imported/skill_1.png-01c79fb770d991d99323059da3e7b778.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/skill_1.png' remapped 'res://assets/characters/heroes/s_01/skill_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/skill_2.png remapped: res://assets/characters/heroes/s_01/skill_2.png
+Loading resource: res://.godot/imported/skill_2.png-7cd347b9a6a873a18cde3d5761431073.ctex remapped: res://.godot/imported/skill_2.png-7cd347b9a6a873a18cde3d5761431073.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/skill_2.png' remapped 'res://assets/characters/heroes/s_01/skill_2.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/hurt_1.png remapped: res://assets/characters/heroes/s_01/hurt_1.png
+Loading resource: res://.godot/imported/hurt_1.png-2dbdd539aeded1b12d40f5c66c248009.ctex remapped: res://.godot/imported/hurt_1.png-2dbdd539aeded1b12d40f5c66c248009.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/hurt_1.png' remapped 'res://assets/characters/heroes/s_01/hurt_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/hurt_2.png remapped: res://assets/characters/heroes/s_01/hurt_2.png
+Loading resource: res://.godot/imported/hurt_2.png-55e2c055c6b47470c0314fba07fb3baa.ctex remapped: res://.godot/imported/hurt_2.png-55e2c055c6b47470c0314fba07fb3baa.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/hurt_2.png' remapped 'res://assets/characters/heroes/s_01/hurt_2.png' at thread -1
+Loading resource: res://assets/characters/enemies/normal/pump_sentinel/attack.png remapped: res://assets/characters/enemies/normal/pump_sentinel/attack.png
+Loading resource: res://.godot/imported/attack.png-efd1384bcf027ec507bc7aab83f72d41.ctex remapped: res://.godot/imported/attack.png-efd1384bcf027ec507bc7aab83f72d41.ctex
+Completed load for: 'res://assets/characters/enemies/normal/pump_sentinel/attack.png' remapped 'res://assets/characters/enemies/normal/pump_sentinel/attack.png' at thread -1
+Loading resource: res://assets/characters/enemies/normal/pump_sentinel/hurt.png remapped: res://assets/characters/enemies/normal/pump_sentinel/hurt.png
+Loading resource: res://.godot/imported/hurt.png-54bbae4c34952e43b90f33ca2013bb10.ctex remapped: res://.godot/imported/hurt.png-54bbae4c34952e43b90f33ca2013bb10.ctex
+Completed load for: 'res://assets/characters/enemies/normal/pump_sentinel/hurt.png' remapped 'res://assets/characters/enemies/normal/pump_sentinel/hurt.png' at thread -1
+Loading resource: res://scripts/ui/screens/rest_screen.gd remapped: res://scripts/ui/screens/rest_screen.gd
+Completed load for: 'res://scripts/ui/screens/rest_screen.gd' remapped 'res://scripts/ui/screens/rest_screen.gd' at thread -1
+Loading resource: res://scripts/ui/screens/boss_foyer_screen.gd remapped: res://scripts/ui/screens/boss_foyer_screen.gd
+Completed load for: 'res://scripts/ui/screens/boss_foyer_screen.gd' remapped 'res://scripts/ui/screens/boss_foyer_screen.gd' at thread -1
+Loading resource: res://assets/backgrounds/battle/lower/diesel_pump/stage.svg remapped: res://assets/backgrounds/battle/lower/diesel_pump/stage.svg
+Loading resource: res://.godot/imported/stage.svg-7f82ec1e5d9da4ee140513d50971489f.ctex remapped: res://.godot/imported/stage.svg-7f82ec1e5d9da4ee140513d50971489f.ctex
+Completed load for: 'res://assets/backgrounds/battle/lower/diesel_pump/stage.svg' remapped 'res://assets/backgrounds/battle/lower/diesel_pump/stage.svg' at thread -1
+Loading resource: res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg remapped: res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg
+Loading resource: res://.godot/imported/floor_stencil.svg-8a5a40f540e1b7b7ecde610d02a83336.ctex remapped: res://.godot/imported/floor_stencil.svg-8a5a40f540e1b7b7ecde610d02a83336.ctex
+Completed load for: 'res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg' remapped 'res://assets/backgrounds/battle/lower/diesel_pump/floor_stencil.svg' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_light_1.png remapped: res://assets/characters/heroes/s_01/attack_light_1.png
+Loading resource: res://.godot/imported/attack_light_1.png-bb5ad287ca4488e8daa035c2e6440ea5.ctex remapped: res://.godot/imported/attack_light_1.png-bb5ad287ca4488e8daa035c2e6440ea5.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_light_1.png' remapped 'res://assets/characters/heroes/s_01/attack_light_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_light_2.png remapped: res://assets/characters/heroes/s_01/attack_light_2.png
+Loading resource: res://.godot/imported/attack_light_2.png-ab1ccb755db71aef116878132c3edefa.ctex remapped: res://.godot/imported/attack_light_2.png-ab1ccb755db71aef116878132c3edefa.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_light_2.png' remapped 'res://assets/characters/heroes/s_01/attack_light_2.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_heavy_1.png remapped: res://assets/characters/heroes/s_01/attack_heavy_1.png
+Loading resource: res://.godot/imported/attack_heavy_1.png-7ec2bd862aec64b15e515a2d11fafba5.ctex remapped: res://.godot/imported/attack_heavy_1.png-7ec2bd862aec64b15e515a2d11fafba5.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_heavy_1.png' remapped 'res://assets/characters/heroes/s_01/attack_heavy_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/attack_heavy_2.png remapped: res://assets/characters/heroes/s_01/attack_heavy_2.png
+Loading resource: res://.godot/imported/attack_heavy_2.png-4a6097e8d855c70c534beefd63888534.ctex remapped: res://.godot/imported/attack_heavy_2.png-4a6097e8d855c70c534beefd63888534.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/attack_heavy_2.png' remapped 'res://assets/characters/heroes/s_01/attack_heavy_2.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/skill_1.png remapped: res://assets/characters/heroes/s_01/skill_1.png
+Loading resource: res://.godot/imported/skill_1.png-01c79fb770d991d99323059da3e7b778.ctex remapped: res://.godot/imported/skill_1.png-01c79fb770d991d99323059da3e7b778.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/skill_1.png' remapped 'res://assets/characters/heroes/s_01/skill_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/skill_2.png remapped: res://assets/characters/heroes/s_01/skill_2.png
+Loading resource: res://.godot/imported/skill_2.png-7cd347b9a6a873a18cde3d5761431073.ctex remapped: res://.godot/imported/skill_2.png-7cd347b9a6a873a18cde3d5761431073.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/skill_2.png' remapped 'res://assets/characters/heroes/s_01/skill_2.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/hurt_1.png remapped: res://assets/characters/heroes/s_01/hurt_1.png
+Loading resource: res://.godot/imported/hurt_1.png-2dbdd539aeded1b12d40f5c66c248009.ctex remapped: res://.godot/imported/hurt_1.png-2dbdd539aeded1b12d40f5c66c248009.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/hurt_1.png' remapped 'res://assets/characters/heroes/s_01/hurt_1.png' at thread -1
+Loading resource: res://assets/characters/heroes/s_01/hurt_2.png remapped: res://assets/characters/heroes/s_01/hurt_2.png
+Loading resource: res://.godot/imported/hurt_2.png-55e2c055c6b47470c0314fba07fb3baa.ctex remapped: res://.godot/imported/hurt_2.png-55e2c055c6b47470c0314fba07fb3baa.ctex
+Completed load for: 'res://assets/characters/heroes/s_01/hurt_2.png' remapped 'res://assets/characters/heroes/s_01/hurt_2.png' at thread -1
+  [PASS] room_grid_tests/map_room_flow
+Loading resource: res://scenes/main.tscn remapped: res://scenes/main.tscn
+Completed load for: 'res://scenes/main.tscn' remapped 'res://scenes/main.tscn' at thread -1
+Loading resource: res://shaders/card_glow.gdshader remapped: res://shaders/card_glow.gdshader
+Completed load for: 'res://shaders/card_glow.gdshader' remapped 'res://shaders/card_glow.gdshader' at thread -1
+  [PASS] room_grid_tests/claim_last_reward
+
+=== Summary: passed=15 failed=0 skipped=0 ===

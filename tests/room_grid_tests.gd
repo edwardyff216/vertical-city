@@ -284,6 +284,7 @@ func map_room_flow() -> bool:
 	check(speaker != null, "patrol appears as a selectable character")
 	if speaker != null:
 		speaker.pressed.emit()
+	check(_press(main.get("screen"), "继续"), "the patrol dialogue advances to the encounter choice")
 	check(_press(main.get("screen"), "进入遭遇"), "the dialogue opens the real battle")
 	EventBus.map_opened.emit(false)
 	var preview: Control = main.get("map_preview")

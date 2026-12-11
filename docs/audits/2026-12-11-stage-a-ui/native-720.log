@@ -1,0 +1,67 @@
+Godot Engine v4.8.stable.steam.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070
+
+=== sljt Screenshot Capture (display=Windows, size=1280x720) ===
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_01_region_map.png | F01 区域图与当前地点
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_01_travel.png | 点选目的地之后的旅行状态
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_01_travel_stop.png | 途中停留，保留目的地
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_01_tool_bay.png | 前往工具间并点击保管员
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_01_worker_hover.png | 悬停场景内巡管工
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_01_landing_worker.png | 返回值班台并点击巡管工
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_01_landing_clerk.png | 结束交谈后点选同场值班员
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/01_patrol_dialogue.png | 01 · 巡检口
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/01_combat.png | 01 · 职业操作与双条 HUD
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/01_resolution.png | 01 · physical
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/01_revisit.png | 01 · 回访
+Native flow 01 | outcome=physical SAN=4 kills=1
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_02_region_map.png | F01 区域图与当前地点
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_02_locked.png | 悬停锁定地点，显示开放条件
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_02_hover.png | 地标附近显示可查询信息
+Native deck pause | progress 0.015 held for 16 rendered frames
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_02_travel.png | 点选目的地之后的旅行状态
+Native travel resume | stage=outbound destination=f01_tool_bay arc=0.86637 -> 0.86637 xy=(0.43246, 0.66198)
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_02_loaded_road.png | 保存后继续，回到同一段道路
+Native junction hold | 24 stationary samples, last map sample 0.493 s, encounter at 0.500 s
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_02_travel_stop.png | 途中停留，保留目的地
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_02_stop_map.png | 路遇时查看地图，头像保留在道岔
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_02_onward.png | 继续后从同一道岔出发
+Native travel resume | stage=onward destination=f01_tool_bay arc=0.70242 -> 0.70242 xy=(0.34510, 0.40804)
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_02_loaded_onward.png | 保存后继续，回到同一段道路
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_02_tool_bay.png | 前往工具间并点击保管员
+Native arc sample | f01_tool_bay → f01_landing | standard | length=933.174 normalized px
+  t=0.017 s | p=0.0000 → 0.0002 | xy=(0.2900, 0.3300) | v=10.00 px/s
+  t=0.633 s | p=0.1882 → 0.2014 | xy=(0.3568, 0.4395) | v=742.57 px/s
+  t=0.850 s | p=0.3686 → 0.3828 | xy=(0.4280, 0.5267) | v=796.01 px/s
+  t=1.067 s | p=0.5540 → 0.5683 | xy=(0.4466, 0.6586) | v=799.15 px/s
+  t=1.283 s | p=0.7383 → 0.7522 | xy=(0.3594, 0.6933) | v=779.54 px/s
+  t=1.533 s | p=0.9258 → 0.9350 | xy=(0.2712, 0.6891) | v=514.71 px/s
+Native arc verified | start=10.00 peak=799.98 late=9.97 px/s
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_02_worker_hover.png | 悬停场景内巡管工
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_02_landing_worker.png | 返回值班台并点击巡管工
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_02_landing_clerk.png | 结束交谈后点选同场值班员
+Native arc sample | f01_landing → f01_patrol | fast | length=827.434 normalized px
+  t=0.017 s | p=0.0000 → 0.0008 | xy=(0.2402, 0.6801) | v=40.00 px/s
+  t=0.183 s | p=0.2030 → 0.2637 | xy=(0.3527, 0.6953) | v=3013.47 px/s
+  t=0.233 s | p=0.3904 → 0.4546 | xy=(0.4324, 0.6610) | v=3189.04 px/s
+  t=0.283 s | p=0.5835 → 0.6478 | xy=(0.5132, 0.6399) | v=3193.26 px/s
+  t=0.333 s | p=0.7751 → 0.8368 | xy=(0.5939, 0.6328) | v=3061.49 px/s
+  t=0.383 s | p=0.9442 → 0.9790 | xy=(0.6515, 0.5957) | v=1727.04 px/s
+Native arc verified | start=40.00 peak=3199.13 late=812.24 px/s
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/02_patrol_dialogue.png | 02 · 巡检口
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_02_dialogue_choice.png | 逐句推进后出现遭遇选项
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/02_combat.png | 02 · 职业操作与双条 HUD
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/02_dialogue_turn.png | 出牌后交涉，消耗同一回合能量
+Native resume | turn, player HP, enemy HP, energy, player resolve, enemy resolve = [1, 75, 31, 1, 9, 6]
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/02_resolution.png | 02 · negotiation
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/02_revisit.png | 02 · 回访
+Native flow 02 | outcome=negotiation SAN=35 kills=0
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_02_gate.png | 已开放的内通道和值守员
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_02_inside.png | 进入内通道，显示房间探索
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/A_02_return.png | 退出内通道，回到区域图
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/03_patrol_dialogue.png | 03 · 巡检口
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/03_combat.png | 03 · 职业操作与双条 HUD
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/03_resolution.png | 03 · mixed
+Screenshot: C:\Users\GGPC\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{e27861de-4556-44aa-9c7c-aea3293f0f0e}\Temp\vs-arc-cfe5ac21-9b9a-4623-a5b5-b10285d07a76\frames/03_revisit.png | 03 · 回访
+Native flow 03 | outcome=mixed SAN=98 kills=0
+
+=== Capture Summary: captured=37 skipped=0 failed=0 ===

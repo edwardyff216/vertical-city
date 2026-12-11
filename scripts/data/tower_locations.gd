@@ -4,18 +4,29 @@ const LANDING := "f01_landing"
 const PATROL := "f01_patrol"
 const TOOLS := "f01_tool_bay"
 const GATE := "f01_inner_gate"
+const TRAVEL_REFERENCE_SIZE := Vector2(1920.0, 1080.0)
+const TRAVEL_MAX_SPEED := 800.0
+const TRAVEL_START_SPEED := 10.0
+const TRAVEL_FAST_MULTIPLIER := 4.0
 const REGIONS := {1: [LANDING, TOOLS, PATROL, GATE]}
+const JUNCTION := [0.46, 0.64]
+const ROADS := {
+	LANDING: [[0.24, 0.68], [0.33, 0.70], [0.42, 0.67]],
+	TOOLS: [[0.29, 0.33], [0.32, 0.34], [0.37, 0.47], [0.43, 0.53]],
+	PATROL: [[0.66, 0.59], [0.58, 0.64], [0.52, 0.64]],
+	GATE: [[0.88, 0.36], [0.85, 0.49], [0.82, 0.60], [0.75, 0.68], [0.62, 0.70]],
+}
 const PLACES := {
-	LANDING: {"name": "泵站值班台", "position": Vector2(0.21, 0.59), "icon": "rest",
+	LANDING: {"name": "泵站值班台", "icon": "rest",
 		"detail": "交接班和问路", "prompt": "交班铃刚响过。值班员在合册，巡管工还没收走手套。",
 		"actors": ["shift_keeper", "line_hand"]},
-	TOOLS: {"name": "工具间", "position": Vector2(0.38, 0.29), "icon": "shop",
+	TOOLS: {"name": "工具间", "icon": "shop",
 		"detail": "询问检修规程", "prompt": "量规和扳手按号码挂在墙上。最末一格还是空的。",
 		"actors": ["tool_keeper"], "transit": "f01_tool_cart"},
-	PATROL: {"name": "回油巡检口", "position": Vector2(0.67, 0.56), "icon": "monster",
+	PATROL: {"name": "回油巡检口", "icon": "monster",
 		"detail": "巡检机在黄线后执勤", "prompt": "黄线止在闸口。巡检机合拢挡板，转过镜头。",
 		"actors": ["pump_sentinel"], "enter_room": true},
-	GATE: {"name": "泵站内通道", "position": Vector2(0.84, 0.28), "icon": "boss",
+	GATE: {"name": "泵站内通道", "icon": "boss",
 		"detail": "前往泵站深处", "locked": "巡检口放行后开放",
 		"prompt": "通往泵站深处的通道只够一个人通过。",
 		"actors": ["gate_keeper"], "requires": PATROL},
@@ -65,6 +76,49 @@ static func transit_event(run: RunState, id: String) -> String:
 	var incident: String = str(PLACES[id].get("transit", ""))
 	var handled: Dictionary = run.travel.get("handled_transits", {})
 	return incident if TRANSIT_EVENTS.has(incident) and not handled.has(incident) else ""
+
+
+static func road_point(coordinates: Array) -> Vector2:
+	return Vector2(float(coordinates[0]), float(coordinates[1]))
+
+
+static func travel_speed(fraction: float, fast: bool) -> float:
+	var speed: float
+	if fraction >= 1.0:
+		return 0.0
+	if fraction < 0.5:
+		var rise: float = (1.0 - pow(2.0, -20.0 * fraction)) * 1.001
+		speed = lerpf(TRAVEL_START_SPEED, TRAVEL_MAX_SPEED, minf(rise, 1.0))
+	else:
+		var fall: float = maxf(0.0, pow(2.0, -20.0 * (1.0 - fraction)) - 0.001)
+		speed = lerpf(TRAVEL_MAX_SPEED, 0.0, fall)
+	return speed * TRAVEL_FAST_MULTIPLIER if fast else speed
+
+
+static func route_distance_fraction(route: Dictionary) -> float:
+	var progress: float = clampf(float(route.get("progress", 0.0)), 0.0, 1.0)
+	# Earlier route saves measured elapsed animation time. Apply the former visual mapping once.
+	return progress if bool(route.get("progress_by_distance", false)) else smoothstep(0.0, 0.74, progress)
+
+
+static func begin_route(run: RunState, destination: String, legacy: bool = false) -> void:
+	var position: String = str(run.travel.get("position", LANDING))
+	var outbound: Array = ROADS.get(position, ROADS[LANDING]).duplicate(true)
+	outbound.append(JUNCTION.duplicate())
+	var onward: Array = ROADS[destination].duplicate(true)
+	onward.reverse()
+	var interrupted: bool = run.travel.has("interruption")
+	var handled: Dictionary = run.travel.get("handled_transits", {})
+	var incident: String = str(PLACES[destination].get("transit", ""))
+	var resuming: bool = legacy and handled.has(incident) and not run.locations.has(destination)
+	if not interrupted and not resuming and transit_event(run, destination).is_empty():
+		outbound.append_array(onward)
+		onward.clear()
+	else:
+		onward.push_front(JUNCTION.duplicate())
+	var stage: String = "interrupted" if interrupted else ("onward" if resuming else "outbound")
+	run.travel["route"] = {"outbound": outbound, "onward": onward,
+		"stage": stage, "progress": 1.0 if interrupted else 0.0, "progress_by_distance": true}
 
 
 static func patrol_marker(run: RunState, room: MapNodeData, frontier: bool) -> bool:

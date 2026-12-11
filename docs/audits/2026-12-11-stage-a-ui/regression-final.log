@@ -1,0 +1,138 @@
+Godot Engine v4.8.stable.steam.6b1d9928d - https://godotengine.org
+
+=== sljt Headless Test Runner (Godot 4.8-stable (steam)) ===
+Suites: smoke, core, models, data, combat, map, simulation, visuals_audio
+
+--- [smoke] ---
+  [PASS] engine_version_godot4
+  [PASS] project_config_display_and_autoloads
+    compiled 155/155 script(s)
+  [PASS] all_gd_scripts_compile
+
+--- [core] ---
+  [PASS] core_files_loadable
+  [PASS] core_autoloads_registered
+  [PASS] sts_enums_and_character_constants
+  [PASS] sts_ascension_rules_a0_to_a20
+  [PASS] spire_rng_determinism_and_base35_seed
+  [PASS] run_rng_suite_streams_and_serialization
+  [PASS] run_state_full_serialization_roundtrip
+WARNING: SaveManager: 存档校验和不匹配 (可能已损坏)
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _read_and_validate_envelope (res://scripts/core/save_manager.gd:176)
+       [1] _try_load_from (res://scripts/core/save_manager.gd:132)
+       [2] load_run (res://scripts/core/save_manager.gd:81)
+       [3] _test_save_manager_atomic_and_backup (res://tests/run_tests.gd:923)
+       [4] _suite_core (res://tests/run_tests.gd:353)
+       [5] _run_all (res://tests/run_tests.gd:81)
+WARNING: SaveManager: 主存档校验失败，尝试从备份恢复。
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] load_run (res://scripts/core/save_manager.gd:85)
+       [1] _test_save_manager_atomic_and_backup (res://tests/run_tests.gd:923)
+       [2] _suite_core (res://tests/run_tests.gd:353)
+       [3] _run_all (res://tests/run_tests.gd:81)
+  [PASS] save_manager_atomic_roundtrip_and_backup
+  [PASS] game_settings_isolated_roundtrip
+  [PASS] theme_factory_cn_font_and_styles
+  [PASS] run_manager_lifecycle_and_mechanics
+  [PASS] save_packed_array_checksum_and_deep_copy
+  [PASS] relic_pickup_drops_and_pity
+
+--- [models] ---
+  [PASS] models_instantiate
+  [PASS] card_def_searing_blow_formula
+  [PASS] card_def_upgrade_flags_and_cost
+  [PASS] card_def_placeholder_formatting
+  [PASS] card_instance_upgrade_clone_and_persistence
+  [PASS] other_models_relic_potion_power_enemy_intent_event_map
+
+--- [data] ---
+    cards registered: 615
+  [PASS] data_registry_cards_schema_and_op_keys
+  [PASS] data_starter_strike_defend_tags
+  [PASS] world_tests/run_cases
+  [PASS] world_tests/noticeboard
+  [PASS] world_tests/f00_supplies
+  [PASS] narrative_tests/voices
+  [PASS] narrative_tests/floor_stories
+  [PASS] narrative_tests/prequel_contract
+  [PASS] narrative_tests/campaign_dialogue
+  [PASS] narrative_tests/item_flavor
+  [PASS] narrative_tests/slope
+  [PASS] gameplay_tests/chassis_cards
+
+--- [combat] ---
+  [PASS] location_flow_tests/dual_encounter_negotiation
+  [PASS] location_flow_tests/dual_encounter_mixed
+  [PASS] location_flow_tests/resolve_can_run_out
+  [PASS] runner_01_tests/gun_rules
+  [PASS] runner_02_tests/drone_rules
+  [PASS] runner_03_tests/mimic_rules
+  [PASS] runner_integration_tests/edition_and_checkpoints
+  [PASS] element_rules_tests/element_rules
+  [PASS] room_encounter_tests/ordinary_variants
+  [PASS] room_encounter_tests/boss_modules
+  [PASS] room_encounter_tests/tower_encounters
+  [PASS] handler_tests/run_cases
+    exercised 615 card definitions at base and upgraded level
+  [PASS] gameplay_tests/all_cards
+  [PASS] gameplay_tests/potions_and_turns
+  [PASS] gameplay_tests/boss_phases
+
+--- [map] ---
+  [PASS] location_flow_tests/persistent_locations
+  [PASS] location_flow_tests/regional_travel
+  [PASS] location_flow_tests/legacy_regional_snapshots
+  [PASS] location_flow_tests/travel_speed_profile
+  [PASS] location_flow_tests/san_identity
+    tower route audit (576 layouts, boss included): shortest 11, P10 14, median 16, P90 18, longest 21, mean 16.05
+  [PASS] tower_grid_tests/floor_routes
+  [PASS] grid_event_tests/event_mechanics
+  [PASS] grid_event_tests/challenge_flow
+  [PASS] expedition_tests/expedition
+  [PASS] room_grid_tests/grid_topology
+  [PASS] room_grid_tests/worldview_route
+  [PASS] room_grid_tests/travel_and_save
+  [PASS] room_grid_tests/legacy_route
+  [PASS] room_grid_tests/map_room_flow
+  [PASS] room_grid_tests/claim_last_reward
+
+--- [simulation] ---
+  [PASS] gameplay_tests/refresh_hovered_hand
+  [PASS] gameplay_tests/drag_cards
+  [PASS] gameplay_tests/confirm_dialog_inputs
+  [PASS] gameplay_tests/leave_character_select
+  [PASS] gameplay_tests/finish_combat_with_input_drag
+  [PASS] gameplay_tests/finish_combat_with_input_hotkey
+  [PASS] gameplay_tests/finish_combat_with_input_click_card
+  [PASS] gameplay_tests/finish_combat_with_input_click_target
+  [PASS] gameplay_tests/resume_room
+  [PASS] gameplay_tests/full_run_0
+  [PASS] gameplay_tests/full_run_1
+  [PASS] gameplay_tests/full_run_2
+  [PASS] gameplay_tests/full_run_3
+
+--- [visuals_audio] ---
+  [PASS] shaders_loadable
+  [PASS] audio_managers_headless_safe
+  [PASS] visual_drawers_headless_safe
+
+=== Summary: passed=80 failed=0 skipped=0 ===
+WARNING: SaveManager: 存档校验和不匹配 (可能已损坏)
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _read_and_validate_envelope (res://scripts/core/save_manager.gd:176)
+       [1] _try_load_from (res://scripts/core/save_manager.gd:132)
+       [2] load_run (res://scripts/core/save_manager.gd:81)
+       [3] _test_save_manager_atomic_and_backup (res://tests/run_tests.gd:923)
+       [4] _suite_core (res://tests/run_tests.gd:353)
+       [5] _run_all (res://tests/run_tests.gd:81)
+WARNING: SaveManager: 主存档校验失败，尝试从备份恢复。
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] load_run (res://scripts/core/save_manager.gd:85)
+       [1] _test_save_manager_atomic_and_backup (res://tests/run_tests.gd:923)
+       [2] _suite_core (res://tests/run_tests.gd:353)
+       [3] _run_all (res://tests/run_tests.gd:81)

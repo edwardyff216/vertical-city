@@ -7,10 +7,13 @@ const Locations = preload("res://scripts/data/tower_locations.gd")
 const RELICS_PER_PAGE: int = 16
 
 var _regular_panel: StyleBox
+var _region_panel: StyleBox
+var _regional_view: bool = false
 var _controller: Node
 var _page: int = 0
 var _pending: bool = false
 var _row := HBoxContainer.new()
+var _rows := VBoxContainer.new()
 var _relics := HBoxContainer.new()
 var _menu := PopupMenu.new()
 var _potion_slot: int = -1
@@ -23,10 +26,10 @@ func _ready() -> void:
 	add_theme_stylebox_override("panel", ThemeFactory.create_panel_style(
 		ThemeFactory.BG_TOP_BAR, ThemeFactory.BORDER_IRON, 1, 0, 4, 24, 4))
 	_regular_panel = get_theme_stylebox("panel")
-	var rows := VBoxContainer.new()
-	add_child(rows)
-	rows.add_child(_row)
-	rows.add_child(_relics)
+	_region_panel = ThemeFactory.create_panel_style(Color("192329c9"), Color("6c827b"), 1, 0, 0, 22, 8)
+	add_child(_rows)
+	_rows.add_child(_row)
+	_rows.add_child(_relics)
 	_row.add_theme_constant_override("separation", 12)
 	_relics.add_theme_constant_override("separation", 8)
 	add_child(_menu)
@@ -48,6 +51,18 @@ func set_controller(value: Node) -> void:
 	_queue_refresh()
 
 
+func set_regional_view(value: bool) -> void:
+	if _regional_view == value:
+		return
+	_regional_view = value
+	_queue_refresh()
+	_fit_height.call_deferred()
+
+
+func _fit_height() -> void:
+	offset_bottom = offset_top + get_combined_minimum_size().y
+
+
 func _queue_refresh() -> void:
 	if not _pending and is_node_ready():
 		_pending = true
@@ -57,6 +72,8 @@ func _queue_refresh() -> void:
 func refresh() -> void:
 	_pending = false
 	var run: RunState = UIHelpers.get_run_manager().get("run")
+	if _relics.get_parent() != _rows:
+		_relics.reparent(_rows)
 	for row: HBoxContainer in [_row, _relics]:
 		for child in row.get_children():
 			row.remove_child(child)
@@ -71,7 +88,7 @@ func refresh() -> void:
 		if state != null and state.player != null:
 			_combat_row(run, state)
 			return
-	add_theme_stylebox_override("panel", _regular_panel)
+	add_theme_stylebox_override("panel", _region_panel if _regional_view else _regular_panel)
 	_label(_row, STS.get_character_name_cn(run.character_class), STS.get_character_color(run.character_class))
 	var hp: int = run.hp
 	var max_hp: int = run.max_hp
@@ -98,6 +115,8 @@ func refresh() -> void:
 		else:
 			b.modulate.a = 0.45
 			b.disabled = true
+	if _regional_view:
+		_relics.reparent(_row)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = SIZE_EXPAND_FILL
 	_row.add_child(spacer)
@@ -109,7 +128,9 @@ func refresh() -> void:
 		icon.custom_minimum_size = Vector2(26, 36)
 		_row.add_child(icon)
 	var position_text: String = "行动进度 %d" % run.floor_num
-	if run.get_story_floor() == 0:
+	if _regional_view:
+		position_text = str(run.narrative_floor_state().countdown)
+	elif run.get_story_floor() == 0:
 		position_text = "工作台"
 		if run.act == 2:
 			position_text = "门后房间" if int(run.current_room_data.get("midpoint_page", 0)) >= 3 else "防爆门外"
@@ -118,17 +139,18 @@ func refresh() -> void:
 		if Locations.uses_region(run) and not bool(run.travel.get("inside", false)):
 			var place: Dictionary = Locations.PLACES.get(run.travel.get("position", Locations.LANDING), {})
 			position_text = str(place.get("name", position_text))
-	if run.is_tower_campaign():
+	if run.is_tower_campaign() and not _regional_view:
 		position_text += "  " + str(run.narrative_floor_state().countdown)
-	_stat("floor", "%s · %s" % [run.get_location_name_cn(), position_text])
+	_stat("floor", position_text if _regional_view else "%s · %s" % [run.get_location_name_cn(), position_text])
 	_stat("ascension", str(run.ascension))
 	_nav("map", "地图", func() -> void: UIHelpers.get_event_bus().map_opened.emit(false))
 	_nav("deck", "牌组（%d）" % run.master_deck.size(), func() -> void:
 		UIHelpers.get_event_bus().deck_view_requested.emit(STS.CardPile.MASTER, "牌组", run.master_deck))
 	_nav("settings", "设置", func() -> void: UIHelpers.get_event_bus().modal_requested.emit("settings", {}))
-	var pages: int = maxi(1, ceili(float(run.relics.size()) / RELICS_PER_PAGE))
+	var per_page: int = 6 if _regional_view else RELICS_PER_PAGE
+	var pages: int = maxi(1, ceili(float(run.relics.size()) / per_page))
 	_page = clampi(_page, 0, pages - 1)
-	for i: int in range(_page * RELICS_PER_PAGE, mini(run.relics.size(), (_page + 1) * RELICS_PER_PAGE)):
+	for i: int in range(_page * per_page, mini(run.relics.size(), (_page + 1) * per_page)):
 		var r: RelicDef = registry.call("get_relic", run.relics[i])
 		if r == null:
 			continue
@@ -242,14 +264,14 @@ func _label(parent: Control, value: String, tint: Color) -> void:
 	parent.add_child(label)
 	label.text = value
 	label.add_theme_color_override("font_color", tint)
-	label.add_theme_font_size_override("font_size", 22)
+	label.add_theme_font_size_override("font_size", 19 if _regional_view else 22)
 
 
 func _icon_button(parent: Control, icon: IconDrawer, hint: String) -> Button:
 	var button := Button.new()
 	button.flat = true
 	button.tooltip_text = hint
-	button.custom_minimum_size = Vector2(48, 48)
+	button.custom_minimum_size = Vector2(37, 39) if _regional_view else Vector2(48, 48)
 	parent.add_child(button)
 	button.add_child(icon)
 	icon.set_anchors_and_offsets_preset(PRESET_FULL_RECT)

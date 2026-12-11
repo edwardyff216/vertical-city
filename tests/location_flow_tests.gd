@@ -1,5 +1,7 @@
 extends Node
 
+const Locations = preload("res://scripts/data/tower_locations.gd")
+
 var problems: Array[String] = []
 
 
@@ -33,7 +35,7 @@ func persistent_locations() -> bool:
 	run = RunManager.run
 	check(main.get("screen_name") == "location" and run.location_record("f01_landing").get("spoken", false),
 		"继续行动恢复已打开地点及交谈")
-	if not press(main, "LeaveLocation") or not press(main, "Landing"):
+	if not press(main, "LeaveDialogue") or not press(main, "LeaveLocation") or not press(main, "Landing"):
 		return false
 	check(run.location_record("f01_landing").get("left", false) and run.current_node_pos == Vector2i(-1, -1) and run.floor_num == 0,
 		"回访保留对话，且不增加推进次数")
@@ -56,9 +58,26 @@ func regional_travel() -> bool:
 	check(gate != null and gate.disabled, "锁定入口可查，暂不能旅行")
 	EventBus.location_travel_requested.emit("f01_inner_gate")
 	check(not run.travel.has("destination"), "输入信号也无法绕过旅行条件")
+	if not press(main, "Destination_f01_landing"):
+		return false
+	check(main.get("screen_name") == "location" and not run.travel.has("destination"),
+		"当前位置直接重入，存档不会留下待抵达目的地")
+	if not press(main, "Speak"):
+		return false
+	await escape()
+	check(main.get("screen_name") == "location" and run.location_record("f01_landing").speaker == "",
+		"Escape 先结束交谈并留在场景")
+	await escape()
+	check(main.get("screen_name") == "region_map" and run.floor_num == 0 and run.visited_nodes.is_empty(),
+		"再次 Escape 返回区域图，重入没有推进格点")
 	if not press(main, "Destination_f01_tool_bay"):
 		return false
 	check(run.travel.get("destination") == "f01_tool_bay", "先提交待抵达目的地")
+	var route: Dictionary = run.travel.route.duplicate(true)
+	check(route.stage == "outbound" and route.outbound.back() == route.onward.front(), "中断前后共享同一个道岔点")
+	# Regional saves made by the previous build had a destination without a route.
+	run.travel.erase("route")
+	RunManager.save_current_run()
 	main.call("show_screen", "main_menu")
 	main.get("screen").continue_pressed.emit()
 	await get_tree().process_frame
@@ -71,16 +90,25 @@ func regional_travel() -> bool:
 	run = RunManager.run
 	check(main.get("screen_name") == "travel_stop" and run.travel.get("destination") == "f01_tool_bay",
 		"读档恢复途中停留，目的地点保持不变")
+	check(run.travel.route.stage == "interrupted" and run.travel.route.outbound == route.outbound,
+		"读档保留已走过的路线和中断阶段")
+	EventBus.map_opened.emit(false)
+	var map_layer: Control = main.get_node("MapOverlayLayer")
+	var hud: Control = main.get_node("TopBarLayer")
+	var modal: Control = main.get_node("ModalLayer")
+	check(main.get("map_preview") != null and map_layer.get_index() < hud.get_index() and hud.get_index() < modal.get_index(),
+		"路遇地图显示在顶栏之下，设置弹窗在顶栏之上")
+	EventBus.map_closed.emit()
 	if not press(main, "ResumeTravel"):
 		return false
 	await get_tree().process_frame
 	check(main.get("screen_name") == "location" and run.travel.position == "f01_tool_bay", "读档完成同一趟旅行")
 	check(not run.travel.has("destination") and run.floor_num == 0 and run.visited_nodes.is_empty(),
 		"普通地点旅行不改变房间进度")
-	if not press(main, "Speak") or not press(main, "LeaveLocation") or not press(main, "Destination_f01_landing"):
+	if not press(main, "Speak") or not press(main, "LeaveDialogue") or not press(main, "LeaveLocation") or not press(main, "Destination_f01_landing"):
 		return false
 	await get_tree().process_frame
-	if not press(main, "Speak") or not press(main, "NPC_line_hand"):
+	if not press(main, "Speak") or not press(main, "LeaveDialogue") or not press(main, "NPC_line_hand"):
 		return false
 	main.call("show_screen", "main_menu")
 	main.get("screen").continue_pressed.emit()
@@ -96,7 +124,13 @@ func regional_travel() -> bool:
 	if not press(main, "LeaveLocation") or not press(main, "Destination_f01_patrol"):
 		return false
 	await get_tree().process_frame
-	if not press(main, "Speak") or not press(main, "EnterEncounter") or not press(main, "DialogueEvidence"):
+	if not press(main, "Speak") or not press(main, "NextDialogue"):
+		return false
+	main.call("show_screen", "main_menu")
+	main.get("screen").continue_pressed.emit()
+	run = RunManager.run
+	check(run.location_record("f01_patrol").get("dialogue_page") == 1, "选择之前的读档保留当前台词")
+	if not press(main, "EnterEncounter") or not press(main, "DialogueEvidence"):
 		return false
 	check((main.get("controller") as CombatController).end_turn(), "结束交涉第一回合")
 	await get_tree().process_frame
@@ -124,6 +158,66 @@ func regional_travel() -> bool:
 	return true
 
 
+func escape() -> void:
+	for pressed: bool in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = KEY_ESCAPE
+		event.pressed = pressed
+		get_tree().root.push_input(event, true)
+	await get_tree().process_frame
+
+
+func travel_speed_profile() -> bool:
+	var expected: Dictionary = {0.0: 10.0, 0.25: 776.0778, 0.5: 800.0, 0.75: 775.8, 0.95: 400.8, 1.0: 0.0}
+	for fraction: float in expected:
+		var speed: float = Locations.travel_speed(fraction, false)
+		check(absf(speed - float(expected[fraction])) < 0.01, "标准速度曲线 %.2f → %.3f" % [fraction, speed])
+		check(absf(Locations.travel_speed(fraction, true) - speed * 4.0) < 0.01, "快速旅行四倍 %.2f" % fraction)
+	check(is_equal_approx(Locations.route_distance_fraction({"progress": 0.37}), 0.5), "旧档时间轴折算为原先可见的弧长位置")
+	check(is_equal_approx(Locations.route_distance_fraction({"progress": 0.37, "progress_by_distance": true}), 0.37), "新版距离进度直接读取")
+	return true
+
+
+func legacy_regional_snapshots() -> bool:
+	var main: Control = (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	add_child(main)
+	for snapshot: String in ["current", "interrupted", "onward"]:
+		main.call("_embark", STS.CharacterClass.IRONCLAD, 0, "REGION-LEGACY")
+		var run: RunState = RunManager.run
+		run.room_completed = true
+		run.travel["destination"] = "f01_landing" if snapshot == "current" else "f01_tool_bay"
+		if snapshot == "interrupted":
+			run.travel["interruption"] = "f01_tool_cart"
+		elif snapshot == "onward":
+			run.travel["handled_transits"] = {"f01_tool_cart": true}
+		RunManager.save_current_run()
+		main.call("show_screen", "main_menu")
+		main.get("screen").continue_pressed.emit()
+		run = RunManager.run
+		if snapshot == "current":
+			check(main.get("screen_name") == "location" and not run.travel.has("route") and run.open_location_id == "f01_landing",
+				"旧档同地点待办直接重入")
+			continue
+		var route: Dictionary = run.travel.get("route", {})
+		if route.is_empty():
+			return false
+		check(route.stage == snapshot and route.onward.front() == route.outbound.back(), "旧档恢复道岔和原路段 " + snapshot)
+		if snapshot == "interrupted":
+			check(route.progress == 1.0 and main.get("screen_name") == "travel_stop", "旧档在道岔停留")
+			var button: Button = main.get("screen").find_child("ResumeTravel", true, false)
+			if not press(main, "ResumeTravel"):
+				return false
+			button.pressed.emit()
+		else:
+			check(route.progress == 0.0 and run.travel.handled_transits.has("f01_tool_cart"), "旧档从道岔开始续行")
+		EventBus.location_travel_requested.emit("f01_patrol")
+		await get_tree().process_frame
+		await get_tree().process_frame
+		check(main.get("screen_name") == "location" and run.travel.position == "f01_tool_bay", "重复输入不改写目的地")
+		check(run.floor_num == 0 and run.visited_nodes.is_empty() and not run.travel.has("destination"), "普通地点到达只提交一次")
+	return true
+
+
 func dual_encounter(expected: String) -> bool:
 	var main: Control = (load("res://scenes/main.tscn") as PackedScene).instantiate()
 	add_child(main)
@@ -132,7 +226,7 @@ func dual_encounter(expected: String) -> bool:
 	run.room_completed = true
 	main.call("show_screen", "map")
 	var entry: MapNodeData = run.get_available_next_nodes().front()
-	if not press(main, "Floor%dCol%d" % [entry.row, entry.col]) or not press(main, "Speak") or not press(main, "EnterEncounter"):
+	if not press(main, "Floor%dCol%d" % [entry.row, entry.col]) or not press(main, "Speak") or not press(main, "NextDialogue") or not press(main, "EnterEncounter"):
 		return false
 	var controller: CombatController = main.get("controller")
 	if expected == "mixed":
@@ -190,7 +284,7 @@ func resolve_can_run_out() -> bool:
 	run.room_completed = true
 	main.call("show_screen", "map")
 	var entry: MapNodeData = run.get_available_next_nodes().front()
-	if not press(main, "Floor%dCol%d" % [entry.row, entry.col]) or not press(main, "Speak") or not press(main, "EnterEncounter"):
+	if not press(main, "Floor%dCol%d" % [entry.row, entry.col]) or not press(main, "Speak") or not press(main, "NextDialogue") or not press(main, "EnterEncounter"):
 		return false
 	var controller: CombatController = main.get("controller")
 	if not press(main, "DialogueDemand") or not controller.end_turn():
@@ -209,7 +303,7 @@ func resolve_can_run_out() -> bool:
 
 func press(main: Control, id: String) -> bool:
 	var btn: Button = main.get("screen").find_child(id, true, false)
-	if btn == null or btn.disabled:
+	if btn == null or btn.disabled or not btn.is_visible_in_tree():
 		problems.append("找不到可用按钮 " + id)
 		return false
 	btn.pressed.emit()
